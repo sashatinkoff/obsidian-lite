@@ -1,0 +1,2643 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UN2+9KAJN7PMNp/a5j4Tjy990Pw7TKDATdNyxR8vn6I='; style-src 'sha256-8E6E9vJrC84GNifvTurbhKkRM2S9VM/cAP4Wder6MqA='; style-src-elem 'sha256-8E6E9vJrC84GNifvTurbhKkRM2S9VM/cAP4Wder6MqA='; style-src-attr 'unsafe-inline'; img-src blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191e">
+<title>Light Obsidian 0.9.9</title>
+<style>
+:root{color-scheme:dark;--bg:#17191e;--panel:#1e2229;--panel2:#252b34;--line:#343b47;--text:#e7eaf0;--muted:#929cab;--accent:#a9c1ff;--accentbg:#2b3b58;--danger:#ff9292;--good:#a6d9b2;--radius:9px;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;height:100dvh;min-height:440px;overflow:hidden;background:var(--bg);color:var(--text);display:grid;grid-template-rows:52px 1fr}
+button,input,textarea{font:inherit}button{color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}button:hover{border-color:#65748c;background:#303846}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--accentbg);border-color:#50678f}.top{display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}.brand{font-weight:750;margin-right:auto;font-size:15px}.brand small{font-weight:400;color:var(--muted)}.layout{min-height:0;display:grid;grid-template-columns:255px minmax(0,1fr)}
+.sidebar{min-height:0;display:grid;grid-template-rows:auto auto auto 1fr auto;border-right:1px solid var(--line);background:var(--panel)}.vault{padding:11px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-weight:650}.vault small{display:block;color:var(--muted);font-weight:400;font-size:11px}.searchbox{padding:9px 10px 5px}.searchbox input{width:100%;padding:8px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}.searchopts{display:flex;gap:5px;padding:5px 10px 8px;flex-wrap:wrap}.searchopts button{font-size:11px;padding:4px 7px}.searchopts button[aria-pressed=true]{background:var(--accentbg);border-color:#50678f}.tree{overflow:auto;padding:3px 7px 12px;position:relative;overscroll-behavior:contain}.tree-virtual{position:relative;min-width:100%}.tree-row.virtual{position:absolute;left:0;right:0;height:30px;min-height:30px;overflow:hidden}.tree-row{display:flex;align-items:center;gap:5px;min-height:30px;padding:3px 5px;border-radius:6px;cursor:pointer;user-select:none}.tree-row:hover{background:#292f39}.tree-row.active{background:var(--accentbg);color:#e1eaff}.tree-row[draggable=true]{cursor:grab}.tree-row[draggable=true]:active{cursor:grabbing}.tree-row.dragging{opacity:.42;cursor:grabbing}.tree-row.drop-target{background:var(--accentbg);outline:1px solid var(--accent);color:#e1eaff}.tree-row.drop-invalid{background:#40252b;outline:1px solid var(--danger)}.tree.drop-root{outline:2px dashed var(--accent);outline-offset:-4px;background:#202a3a}.tree-row .twisty{width:14px;text-align:center;color:var(--muted);font-size:11px;flex:none}.tree-row .kind{width:15px;color:var(--muted);text-align:center;flex:none}.tree-row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.tree-row .count{font-size:10px;color:var(--muted)}.tree-more{flex:none;width:23px;height:23px;padding:0;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;border-radius:5px;opacity:.78}.tree-more:hover,.tree-more:focus-visible{opacity:1;background:var(--panel2);border:0}.tree-children{padding-left:14px}.side-actions{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap}.side-actions button{flex:1 1 42%;font-size:12px}
+.loading{display:flex;align-items:center;gap:9px;padding:14px 10px;color:var(--muted);font-size:12px}.spinner{width:15px;height:15px;border:2px solid #596273;border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+.attr-row{display:grid;grid-template-columns:minmax(65px, .75fr) minmax(0,1.25fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}.attr-key{font-size:11px;color:var(--muted);overflow-wrap:anywhere;padding-top:4px}.attr-value{font-size:12px;overflow-wrap:anywhere}.attr-value input,.attr-value textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);padding:6px;font:12px ui-monospace,monospace}.attr-value .taglist{display:flex;flex-wrap:wrap;gap:5px}.attr-value .tagchip{background:#332b48;color:#c8b9f4;padding:3px 7px;border-radius:12px;font-size:11px}.attr-section{font-size:12px;font-weight:650;margin:15px 0 4px;color:var(--text)}.raw-yaml{margin-top:12px}.raw-yaml summary{cursor:pointer;color:var(--muted);font-size:11px}.raw-yaml textarea{width:100%;margin-top:7px;min-height:110px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);padding:8px;font:11px/1.5 ui-monospace,monospace}.sidefoot{padding:7px 10px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
+.main{min-width:0;min-height:0;display:grid;grid-template-rows:42px auto minmax(0,1fr) 25px}.tabs{display:flex;align-items:center;gap:5px;min-width:0;overflow:auto;padding:0 9px;border-bottom:1px solid var(--line)}.tab-item{display:flex;align-items:center;gap:2px;flex:none;max-width:235px;min-width:0;border-radius:7px;padding:1px 3px}.tab-item.active{background:var(--panel2)}.tab{flex:1;min-width:0;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;text-align:left;border:0;background:transparent;border-radius:6px;padding:6px 6px;color:var(--muted)}.tab.active{background:transparent;color:var(--text)}.tab-close{flex:none;width:23px;height:23px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:16px;line-height:1;opacity:.65}.tab-close:hover,.tab-close:focus-visible{opacity:1;background:#3a424f;border:0;color:var(--text)}.toolbar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);min-width:0}.path{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px}.toolbar button{font-size:12px;padding:6px 9px}.toolbar button[aria-pressed=true]{background:var(--accentbg);border-color:#50678f}.content{min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}.content.with-attrs{grid-template-columns:minmax(0,1fr) 260px}.editor-area{min-height:0;min-width:0;overflow:auto;padding:26px clamp(16px,5vw,68px)}.editor{outline:none;min-height:100%;max-width:900px;margin:0 auto;font-size:15px;line-height:1.75;overflow-wrap:anywhere}.editor:empty:before{content:"Начни писать…";color:var(--muted);pointer-events:none}.editor h1,.editor h2,.editor h3,.editor h4{line-height:1.25;margin:1.35em 0 .55em}.editor h1{font-size:2em}.editor h2{font-size:1.55em}.editor blockquote{margin:1em 0;padding:2px 14px;border-left:3px solid #7188b5;color:#bac4d4}.editor pre{background:#11151a;padding:13px;border:1px solid var(--line);border-radius:8px;overflow:auto;position:relative}.editor pre[data-language]::before{content:attr(data-language);display:block;text-align:right;color:#7f8da3;font:10px/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.code-view{max-width:1000px;margin:0 auto;background:#11151a;padding:18px;border:1px solid var(--line);border-radius:9px;overflow:auto;white-space:pre;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.code-view code{background:none!important;padding:0!important;font:inherit}.code-copy{position:absolute;top:8px;right:8px;z-index:5;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid #46505e;border-radius:7px;background:#252b34;color:#c5cfdd;opacity:.78;cursor:pointer}.code-copy:hover{opacity:1;background:#354052;border-color:#7188a5}.code-copy svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.code-copy.copied{color:#a6e3b2;border-color:#4d805b}.editor pre{padding-right:48px}.editor pre[data-language]::before{padding-right:35px}.code-view{position:relative;padding-right:52px}.code-edit-wrap{position:relative;min-height:65vh;height:100%;width:100%}.code-edit-wrap .code-edit{padding-right:52px}.code-edit{display:block;width:100%;height:100%;min-height:65vh;resize:vertical;background:#11151a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:15px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.tok-comment{color:#7f8c9f;font-style:italic}.tok-string{color:#b5d99c}.tok-key{color:#9fc6ff}.tok-number{color:#d5a6f5}.tok-keyword{color:#c6a6ff}.tok-boolean{color:#e5b878}.tok-null{color:#e5a078}.tok-function{color:#82cfd0}.tok-type{color:#80b9e8}.tok-annotation{color:#e6bc7c}.tok-operator{color:#d0a6ff}.tok-punctuation{color:#9ba9bc}.diff-add{display:block;background:#173624;color:#a6e3b2}.diff-del{display:block;background:#3c2026;color:#ffb1b8}.diff-hunk{display:block;background:#1c2a42;color:#a9c8ff}.diff-meta{display:block;color:#a6b0c1;font-weight:650}.diff-context{display:block;color:#c4cbd5}.editor code{font: .9em ui-monospace,monospace;background:#2b3039;padding:.12em .3em;border-radius:4px}.editor pre code{background:none;padding:0}.editor img,.editor video{max-width:100%;height:auto}.editor video{display:block;max-height:70vh;border-radius:7px}.image-preview{max-width:1100px;margin:0 auto;display:grid;justify-items:center;gap:12px}.image-preview img,.image-preview video{display:block;max-width:100%;max-height:calc(100dvh - 190px);width:auto;height:auto;object-fit:contain;border-radius:7px}.image-preview video{width:min(100%,1000px);background:#000}.image-preview figcaption{color:var(--muted);font-size:12px;overflow-wrap:anywhere;text-align:center}.editor table{border-collapse:collapse;width:100%;display:block;overflow:auto}.editor ul,.editor ol{padding-left:1.6em;margin:.45em 0}.editor li{padding:1px 0}.editor input.task-checkbox{width:15px;height:15px;margin:0 .55em 0 0;vertical-align:-2px;accent-color:var(--good);cursor:pointer}.editor input.task-checkbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.editor td,.editor th{border:1px solid var(--line);padding:6px 9px}.editor a{color:var(--accent);text-decoration:none}.editor a:hover{text-decoration:underline}.wiki-link{color:var(--accent);background:#26364e;border-radius:4px;padding:0 3px;cursor:pointer;text-decoration:none}.wiki-link.missing{color:#e6b66e;background:#403521}.tag{color:#b9a4f5;background:#332b48;border-radius:4px;padding:0 4px}.note-properties{max-width:900px;margin:0 auto 20px;border:1px solid var(--line);border-radius:8px;background:#1b2028;padding:7px 12px}.property-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:12px;padding:5px 0;border-bottom:1px solid #2b313b}.property-row:last-child{border-bottom:0}.property-name{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.property-value{font-size:12px;overflow-wrap:anywhere}.property-value a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #7188b5;cursor:pointer}.property-value a:hover{text-decoration:underline}.property-chip{display:inline-block;margin:0 4px 3px 0;padding:2px 7px;border-radius:12px;background:#332b48;color:#c8b9f4;font-size:11px;cursor:pointer;border:1px solid transparent}.property-chip:hover{background:#453866;border-color:#7965a8}.backlinks{max-width:900px;margin:26px auto 8px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}.backlinks summary{cursor:pointer;font-size:12px}.backlink-list{padding:8px 0 0 12px}.backlink-item{padding:6px 0;border-bottom:1px solid #2b313b}.backlink-item a{color:var(--accent);cursor:pointer;text-decoration:none}.backlink-item a:hover{text-decoration:underline}.backlink-item small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.frontmatter{max-width:900px;margin:0 auto 18px;border:1px solid var(--line);border-radius:8px;background:#1b2028;overflow:hidden}.frontmatter summary{cursor:pointer;padding:7px 10px;color:var(--muted);font-size:12px}.frontmatter pre{margin:0;padding:10px 12px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;color:#c5d0df;font:12px/1.6 ui-monospace,monospace}.attrs{border-left:1px solid var(--line);overflow:auto;padding:13px;background:var(--panel)}.attrs h3{margin:0 0 10px;font-size:13px}.attr{margin:0 0 11px}.attr label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.attr input,.attr textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);padding:7px;font:12px ui-monospace,monospace}.attr textarea{min-height:58px;resize:vertical}.taglist{display:flex;flex-wrap:wrap;gap:5px}.tagchip{background:#332b48;color:#c8b9f4;padding:3px 7px;border-radius:12px;font-size:11px;cursor:pointer}.status{display:flex;align-items:center;gap:12px;padding:0 10px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.status span:last-child{margin-left:auto}.error{color:var(--danger)!important}.empty{padding:13px;color:var(--muted);font-size:12px}.results{padding:8px}.result{padding:8px;border-radius:7px;cursor:pointer;margin-bottom:5px}.result.virtual{position:absolute;left:0;right:0;height:56px;overflow:hidden;margin:0;border-bottom:1px solid var(--line)}.result:hover{background:var(--panel2)}.result strong{display:block;font-size:12px}.result small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.result mark{background:#66552b;color:#fff0bd}.welcome{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px}.welcome b{display:block;color:var(--text);font-size:20px;margin-bottom:8px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:min(440px,calc(100vw - 28px));width:100%;box-shadow:0 18px 60px #0009}dialog::backdrop{background:#0009;backdrop-filter:blur(2px)}dialog h3{margin:0 0 16px;font-size:16px}.setting-row{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.setting-row input{width:auto;padding:0;margin:4px 0 0;accent-color:var(--accent);flex:none}.setting-row strong{display:block;font-size:13px}.setting-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.45}.settings-note{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 0}.dlg-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:18px}.file-actions{position:fixed;z-index:1000;min-width:176px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px #000b;display:grid;gap:3px}.file-actions button{width:100%;text-align:left;background:transparent;border:0;padding:9px 10px;font-size:13px}.file-actions button:hover{background:var(--panel2)}.file-actions button.danger{color:var(--danger)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:17px;width:min(420px,calc(100vw - 24px));box-shadow:0 18px 60px #0009}dialog::backdrop{background:#0009}dialog h3{margin:0 0 12px}dialog input{width:100%;padding:10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text)}.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media(max-width:760px){.layout{grid-template-columns:190px minmax(0,1fr)}.content.with-attrs{grid-template-columns:minmax(0,1fr)}.attrs{border-left:0;border-top:1px solid var(--line);max-height:34vh}.toolbar{overflow:auto}.toolbar button{white-space:nowrap}.editor-area{padding:17px 14px}}
+@media(max-width:520px){.layout{grid-template-columns:145px minmax(0,1fr)}.brand small{display:none}.top{padding:0 6px;gap:4px}.top button{font-size:11px;padding:6px}.toolbar{gap:4px;padding:5px}.toolbar button{font-size:10px;padding:5px}.tabs{padding:0 4px}}
+
+/* Collapsible navigation panel */
+.layout{transition:grid-template-columns .18s ease}
+.sidebar{min-width:0;overflow:hidden;transition:opacity .15s ease}
+.layout.sidebar-hidden{grid-template-columns:0 minmax(0,1fr)!important}
+.layout.sidebar-hidden .sidebar{opacity:0;pointer-events:none;border-right:0}
+#sidebarToggle{flex:none;min-width:36px;padding:6px 9px;font-size:16px;line-height:1}
+@media(prefers-reduced-motion:reduce){.layout,.sidebar{transition:none}}
+
+/* Light theme palette and component adjustments */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f6f7f9;--panel:#ffffff;--panel2:#edf0f4;--line:#d8dde5;
+ --text:#202630;--muted:#667180;--accent:#315f9f;--accentbg:#e3ebf8;
+ --danger:#b42332;--good:#21834a;
+}
+:root[data-theme="light"] body{background:var(--bg);color:var(--text)}
+:root[data-theme="light"] button:hover{background:#e4e9f0;border-color:#9aa8bb}
+:root[data-theme="light"] .tree-row:hover{background:#edf1f6}
+:root[data-theme="light"] .tree-row.active{color:#1e3558}
+:root[data-theme="light"] .tree-row.drop-target{color:#1e3558}
+:root[data-theme="light"] .tree.drop-root{background:#edf3fc}
+:root[data-theme="light"] .editor blockquote{color:#536174;border-left-color:#7188b5}
+:root[data-theme="light"] .editor pre,
+:root[data-theme="light"] .code-view,
+:root[data-theme="light"] .code-edit{background:#f0f2f5;color:#202630}
+:root[data-theme="light"] .editor code{background:#e8ebf0}
+:root[data-theme="light"] .editor pre code{background:transparent}
+:root[data-theme="light"] .wiki-link{background:#e6edf8;color:#315f9f}
+:root[data-theme="light"] .wiki-link.missing{background:#fff1d7;color:#8a5a12}
+:root[data-theme="light"] .tag,
+:root[data-theme="light"] .tagchip,
+:root[data-theme="light"] .attr-value .tagchip,
+:root[data-theme="light"] .property-chip{background:#eee9fa;color:#59438f}
+:root[data-theme="light"] .property-chip:hover{background:#e2d9f7;border-color:#b7a5df}
+:root[data-theme="light"] .note-properties,
+:root[data-theme="light"] .frontmatter{background:#fff}
+:root[data-theme="light"] .property-row,
+:root[data-theme="light"] .backlink-item{border-color:#e2e6ec}
+:root[data-theme="light"] .frontmatter pre{color:#3f4a59;border-color:#e2e6ec}
+:root[data-theme="light"] .diff-add{background:#e1f4e7;color:#21643a}
+:root[data-theme="light"] .diff-del{background:#fae5e7;color:#9e2936}
+:root[data-theme="light"] .diff-hunk{background:#e5edf9;color:#315f9f}
+:root[data-theme="light"] .diff-meta{color:#5d6878}
+:root[data-theme="light"] .diff-context{color:#3f4a59}
+:root[data-theme="light"] .code-copy{background:#fff;color:#344054;border-color:#c8d0dc}
+:root[data-theme="light"] .code-copy:hover{background:#edf1f6;border-color:#9aa8bb}
+:root[data-theme="light"] .tab-close:hover{background:#e4e9f0;color:#202630}
+:root[data-theme="light"] .file-actions{box-shadow:0 12px 36px #26324730}
+:root[data-theme="light"] .file-actions button:hover{background:#edf1f6}
+:root[data-theme="light"] .result mark{background:#ffedb5;color:#624a0c}
+:root[data-theme="light"] .spinner{border-color:#c4ccd7;border-top-color:var(--accent)}
+#themeToggle{flex:none;min-width:36px;padding:6px 9px;font-size:16px;line-height:1}
+.template-label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
+.template-select{width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text)}
+.template-preview{white-space:pre-wrap;overflow:auto;max-height:min(38vh,300px);min-height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font:11px/1.5 ui-monospace,monospace;margin:10px 0 0}
+.tag-cloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;max-height:min(58vh,520px);overflow:auto;padding:12px 4px}
+.tag-cloud-chip{border:0;background:transparent;color:var(--accent);padding:3px 6px;border-radius:6px;line-height:1.35}
+.tag-cloud-chip:hover{background:var(--accentbg);border:0}
+.tag-cloud-empty{color:var(--muted);font-size:13px;padding:24px;text-align:center}
+@media(max-width:520px){#themeToggle{min-width:32px;padding:5px}}
+
+
+/* Collapsible file information panel */
+.content{position:relative;grid-template-columns:minmax(0,1fr) 286px;transition:grid-template-columns .18s ease}
+.content.right-hidden{grid-template-columns:minmax(0,1fr)}
+.content.right-hidden .right-panel{display:none}
+.right-panel{min-width:0;min-height:0;overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:14px 13px 22px;overscroll-behavior:contain}
+.right-panel h3{font-size:13px;margin:0 0 11px;font-weight:700}
+.right-panel-section{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.right-panel-section:last-child{border-bottom:0}
+.file-info-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:5px 0;font-size:11px}
+.file-info-key{color:var(--muted)}
+.file-info-value{min-width:0;overflow-wrap:anywhere;color:var(--text)}
+.file-info-value.path-value{font-size:10px;color:var(--muted)}
+.right-panel .note-properties{margin:0;max-width:none;padding:0;border:0;background:transparent}
+.right-panel .property-row{grid-template-columns:minmax(65px,.8fr) minmax(0,1.2fr);gap:8px}
+.right-panel .backlinks{max-width:none;margin:0;padding:0;border-top:0}
+.right-panel .backlinks summary{padding:4px 0;font-size:12px;font-weight:650;color:var(--text)}
+.right-panel .backlink-list{padding:5px 0 0}
+.right-panel .backlink-item{padding:7px 0}
+.right-panel .backlink-item a{font-size:11px;overflow-wrap:anywhere}
+.right-panel .backlink-item small{font-size:10px}
+#rightPanelToggle{flex:none;min-width:36px;padding:6px 9px;font-size:16px;line-height:1}
+:root[data-theme="light"] .right-panel{background:#fff}
+@media(max-width:900px){
+ .content{grid-template-columns:minmax(0,1fr) minmax(205px,31vw)}
+}
+@media(max-width:650px){
+ .content{display:block}
+ .right-panel{position:absolute;z-index:20;right:0;top:0;bottom:0;width:min(310px,88vw);box-shadow:-12px 0 30px #0003;border-left:1px solid var(--line)}
+ .content.right-hidden .right-panel{display:none}
+ .content:not(.right-hidden) .editor-area{padding-right:min(88vw,310px)}
+}
+@media(prefers-reduced-motion:reduce){.content{transition:none}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="sidebarToggle" type="button" aria-label="Скрыть левую панель" aria-expanded="true" title="Скрыть левую панель">☰</button>
+  <button id="rightPanelToggle" type="button" aria-label="Скрыть правую панель" aria-expanded="true" title="Скрыть правую панель">ⓘ</button>
+  <button id="themeToggle" type="button" title="Переключить тему" aria-label="Переключить тему">☀</button>
+  <div class="brand">Light Obsidian <small>0.9.9 · local markdown workspace</small></div>
+  <button id="openVault" class="primary">Открыть хранилище</button>
+  <button id="openSettings" title="Настройки приложения">Настройки</button>
+  <button id="saveAll" disabled>Сохранить</button>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="vault" id="vaultName">Хранилище не открыто<small>Обычные Markdown-файлы на диске</small></div>
+  <div class="searchbox"><input id="search" type="search" placeholder="Локальный поиск по тексту и тегам…" disabled></div>
+  <div class="searchopts">
+    <button id="searchText" aria-pressed="true">Текст</button><button id="searchTags" aria-pressed="false">Теги</button><button id="showTagCloud" type="button">Облако тегов</button><button id="clearSearch">Сброс</button>
+  </div>
+  <nav class="tree" id="tree"><div class="empty">Открой папку с заметками.</div></nav>
+  <div class="side-actions"><button id="createNote" disabled>＋ Заметка</button><button id="createFolder" disabled>＋ Папка</button><button id="collapseAll" disabled title="Свернуть все папки">Свернуть все</button><button id="refreshIndex" disabled title="Проверить внешние изменения и обновить только изменённые заметки">Сверить хранилище</button></div>
+  <div class="sidefoot">Локальная работа · без сервера и облака</div>
+</aside>
+<main class="main">
+  <div class="tabs" id="tabs"></div>
+  <div class="toolbar">
+    <div class="path" id="path">Нет открытой заметки</div>
+    <button id="insertTemplate" disabled title="Вставить шаблон из папки _templates">Шаблон</button>
+    <button id="insertImage" disabled title="Добавить фото или видео из файла, буфера обмена или перетаскиванием">Медиа</button><input id="imageFilePicker" type="file" accept="image/*,video/*" multiple hidden>
+    <button id="editSource" disabled>Markdown</button>
+    <button id="saveNote" disabled>Сохранить</button>
+    <button id="rename" disabled>Переименовать</button>
+    <button id="delete" disabled>Удалить</button>
+  </div>
+  <div class="content with-right-panel" id="content">
+    <div class="editor-area" id="editorArea"><div class="welcome"><div><b>Light Obsidian</b>Открой существующее хранилище, чтобы начать работу.</div></div></div>
+    <aside class="right-panel" id="rightPanel" aria-label="Информация о файле"></aside>
+  </div>
+  <div class="status"><span id="statusText">Проверка возможностей браузера…</span><span id="statusStats"></span></div>
+</main>
+</div>
+<dialog id="settingsDialog">
+  <form id="settingsForm" method="dialog">
+    <h3>Настройки Light Obsidian</h3>
+    <label class="setting-row">
+      <input id="useIndexedDB" type="checkbox">
+      <span><strong>Использовать IndexedDB</strong><small>Сохранять поисковый индекс и метаданные в браузере между запусками.</small></span>
+    </label>
+    <p class="settings-note">При отключении индекс будет строиться в памяти при каждом запуске. Markdown-файлы не затрагиваются. Уже сохранённый индекс IndexedDB останется в браузере, но приложение не будет к нему обращаться.</p>
+    <p class="settings-note">Для узнавания ранее выбранного хранилища IndexedDB сохраняет ссылку-дескриптор папки. Приложение использует её только для сравнения идентичности, а не для фонового доступа к файлам. Разрешение на чтение и запись по-прежнему контролирует браузер.</p>
+    <div class="dlg-actions"><button type="button" id="settingsCancel">Отмена</button><button type="button" class="primary" id="settingsSave">Сохранить</button></div>
+  </form>
+</dialog>
+<dialog id="templateDialog">
+  <form id="templateForm" method="dialog">
+    <h3>Вставить шаблон</h3>
+    <label class="template-label" for="templateSelect">Шаблон из папки _templates</label>
+    <select id="templateSelect" class="template-select"></select>
+    <pre id="templatePreview" class="template-preview"></pre>
+    <div class="dlg-actions"><button type="button" id="templateCancel">Отмена</button><button type="button" class="primary" id="templateInsert">Вставить в курсор</button></div>
+  </form>
+</dialog>
+<dialog id="tagCloudDialog">
+  <h3>Облако тегов</h3>
+  <p class="settings-note">Размер тега зависит от количества заметок, в которых он встречается. Нажми на тег, чтобы найти заметки.</p>
+  <div id="tagCloud" class="tag-cloud"></div>
+  <div class="dlg-actions"><button type="button" id="tagCloudClose">Закрыть</button></div>
+</dialog>
+<dialog id="promptDialog"><form id="promptForm"><h3 id="promptTitle">Название</h3><input id="promptInput" autocomplete="off"><div class="dlg-actions"><button type="button" id="promptCancel">Отмена</button><button class="primary" type="submit">Создать</button></div></form></dialog>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const SETTINGS_KEY="light-obsidian-app-settings-v1";
+function readAppSettings(){
+ try{
+  const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");
+  return {useIndexedDB:stored?.useIndexedDB!==false};
+ }catch(error){return {useIndexedDB:true};}
+}
+const S={
+ settings:readAppSettings(),
+ root:null,files:[],fileItems:[],fileIndexes:null,dirCache:new Map(),fileHandleCache:new Map(),
+ active:null,openTabs:[],dirty:new Set(),collapsed:new Set(),query:"",searchMode:"text",sourceMode:false,
+ frontmatter:"",body:"",editor:null,searchTimer:0,lastTouchLinkAt:0,saveTimer:0,savePromise:null,editVersion:0,
+ treeMode:"tree",treeRows:[],treeRowsDirty:true,searchRows:[],searchVersion:0,treeFrame:0,codeEditMode:false,pendingImagePoint:null,
+ indexDb:null,indexDbPromise:null,vaultId:null,indexPromise:null,indexSyncRequested:false,
+ noteMeta:new Map(),indexReady:false,indexError:"",memoryLinks:new Map(),memoryByPath:new Map(),memoryTerms:new Map(),memoryTermsSorted:null,backlinkCache:new Map()
+};
+const canPick=typeof window.showDirectoryPicker==="function";
+const RESERVED=/[\\/:*?"<>|]/g;
+function cleanEntryName(value){const name=String(value??"").trim().replace(RESERVED,"-").replace(/[\u0000-\u001f\u007f]/g,"").replace(/^\.+|\.+$/g,"");if(!name||name==="."||name==="..")throw new Error("Укажи корректное имя файла или папки.");if(name.length>180)throw new Error("Имя слишком длинное (максимум 180 символов).");return name;}
+const safe=(v)=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function status(t,err=false){$("statusText").textContent=t;$("statusText").classList.toggle("error",err)}
+function showWelcome(title,description=""){
+ const wrapper=document.createElement("div");wrapper.className="welcome";
+ const inner=document.createElement("div");const heading=document.createElement("b");heading.textContent=title;inner.append(heading);
+ if(description)inner.append(document.createTextNode(description));wrapper.append(inner);$("editorArea").replaceChildren(wrapper);$("rightPanel").replaceChildren();
+}
+function hasExpandedFolders(){
+ return !!S.root&&S.files.some(entry=>entry.kind==="dir"&&!S.collapsed.has(entry.path));
+}
+function updateCollapseButton(){
+ const button=$("collapseAll");
+ if(!button)return;
+ button.disabled=!hasExpandedFolders();
+ button.title=button.disabled?"Все папки уже свёрнуты":"Свернуть все раскрытые папки";
+}
+function setEnabled(on){
+ ["search","createNote","createFolder","refreshIndex"].forEach(id=>$(id).disabled=!on);
+ updateCollapseButton();
+}
+function current(){return S.openTabs.find(x=>x.path===S.active)||null}
+function splitFrontmatter(text){
+ const m=text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+ return m?{front:m[0].replace(/\r?\n$/,""),body:text.slice(m[0].length)}:{front:"",body:text};
+}
+function parseYamlLite(front){
+ const result={};if(!front)return result;
+ const lines=front.replace(/^---\r?\n?/,"").replace(/\r?\n?---$/,"").split(/\r?\n/);let currentKey=null;
+ for(const line of lines){
+  let m=line.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
+  if(m){currentKey=m[1];const v=m[2].trim();result[currentKey]=v===""?[]:v.replace(/^["']|["']$/g,"");continue;}
+  m=line.match(/^\s+-\s+(.*)$/);if(m&&currentKey){if(!Array.isArray(result[currentKey]))result[currentKey]=[];result[currentKey].push(m[1].replace(/^["']|["']$/g,""));}
+ }
+ return result;
+}
+function extractTags(text,front){
+ const tags=new Set();for(const t of text.matchAll(/(^|\s)#([\p{L}\p{N}_/-]+)/gu))tags.add(t[2]);
+ const attrs=parseYamlLite(front);const y=attrs.tags;if(Array.isArray(y))y.forEach(x=>tags.add(String(x).replace(/^#/,"")));else if(y)String(y).split(/[,\s]+/).forEach(x=>x&&tags.add(x.replace(/^#/,"")));
+ return [...tags];
+}
+async function scan(rootDir){
+ // Итеративный обход: не используем рекурсию и spread больших массивов —
+ // на крупных хранилищах (десятки тысяч файлов) они могли переполнить стек.
+ const out=[];const stack=[{dir:rootDir,prefix:""}];let visited=0;
+ while(stack.length){
+  const current=stack.pop();
+  for await(const [name,h] of current.dir.entries()){
+   if(name.startsWith("."))continue;
+   const path=current.prefix?current.prefix+"/"+name:name;
+   if(h.kind==="directory"){
+    out.push({kind:"dir",name,path});
+    stack.push({dir:h,prefix:path});
+   }else if(/\.(?:md|json|diff|patch|png|jpe?g|gif|webp|avif|bmp|heic|heif|tif|tiff|dng|mp4|m4v|mov|webm|ogv|ogg|3gp|3g2|mkv|avi|mpg|mpeg|wmv|flv|mts|m2ts|ts)$/i.test(name)){
+    out.push({kind:"file",name,path});
+   }
+   visited++;
+   // Даём браузеру обновить интерфейс и не блокируем главный поток.
+   if(visited%400===0){
+    const label=$("tree").querySelector(".loading span:last-child");
+    if(label)label.textContent=`Сканирую хранилище… ${visited.toLocaleString("ru-RU")} элементов`;
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+  }
+ }
+ return out.sort((a,b)=>a.path.localeCompare(b.path,"ru"));
+}
+function safeVaultSegments(path,{allowEmpty=false}={}){
+ const raw=String(path??"");
+ if(/[\\\u0000-\u001f\u007f]/.test(raw))throw new Error("Путь содержит недопустимые символы.");
+ const normalized=normalizeVaultPath(raw);
+ if(normalized===null)throw new Error("Путь выходит за пределы выбранного хранилища.");
+ const parts=normalized?normalized.split("/"):[];
+ if(!allowEmpty&&!parts.length)throw new Error("Пустой путь к файлу.");
+ if(parts.some(part=>!part||part==="."||part===".."||part.length>255||/[\\/:*?"<>|]/.test(part)))throw new Error("Путь содержит недопустимое имя файла или папки.");
+ return parts;
+}
+async function dirAt(path=""){
+ if(!S.root)throw new Error("Хранилище не открыто.");
+ const parts=safeVaultSegments(path,{allowEmpty:true});const clean=parts.join("/");
+ if(S.dirCache.has(clean))return S.dirCache.get(clean);
+ let d=S.root,built="";S.dirCache.set("",S.root);
+ for(const part of parts){built=built?built+"/"+part:part;if(S.dirCache.has(built)){d=S.dirCache.get(built);continue;}d=await d.getDirectoryHandle(part);S.dirCache.set(built,d);}
+ return d;
+}
+async function fileAt(path){
+ const parts=safeVaultSegments(path);
+ const clean=parts.join("/");
+ if(S.fileHandleCache.has(clean))return S.fileHandleCache.get(clean);
+ const d=await dirAt(parts.slice(0,-1).join("/"));
+ const handle=await d.getFileHandle(parts.at(-1));S.fileHandleCache.set(clean,handle);return handle;
+}
+async function writeFileHandle(handle,data){
+ const writer=await handle.createWritable();
+ try{await writer.write(data);await writer.close();}
+ catch(error){try{await writer.abort();}catch(abortError){}throw error;}
+}
+async function createNewFile(dir,name,data){
+ if(!name||name==="."||name===".."||/[\\/:*?"<>|\u0000-\u001f\u007f]/.test(name))throw new Error("Недопустимое имя файла.");
+ try{await dir.getFileHandle(name);throw new Error(`Файл «${name}» уже существует.`);}
+ catch(error){if(error.message===`Файл «${name}» уже существует.`)throw error;if(error.name!=="NotFoundError")throw error;}
+ const handle=await dir.getFileHandle(name,{create:true});
+ try{await writeFileHandle(handle,data);return handle;}
+ catch(error){try{await dir.removeEntry(name);}catch(cleanupError){}throw error;}
+}
+function showLoading(message="Загружаю файлы…"){
+ const tree=$("tree");tree.replaceChildren();const row=document.createElement("div");row.className="loading";const spinner=document.createElement("span");spinner.className="spinner";const label=document.createElement("span");label.textContent=message;row.append(spinner,label);tree.append(row);status(message);
+}
+async function refresh(initial=false){
+ showLoading("Сканирую хранилище…");
+ try{
+  S.files=await scan(S.root);
+  S.fileItems=S.files.filter(x=>x.kind==="file");
+  S.fileIndexes=null;S.fileHandleCache.clear();S.dirCache=new Map([["",S.root]]);S.backlinkCache.clear();S.treeRowsDirty=true;
+  invalidateLinkIndex();
+  if(initial)S.collapsed=new Set(S.files.filter(x=>x.kind==="dir").map(x=>x.path));
+  renderTree();
+  status(`Найдено файлов: ${S.fileItems.length.toLocaleString("ru-RU")}. Проверяю индекс…`);
+  scheduleIndexSync();
+  if(S.query)await search();
+ }catch(e){
+  const tree=$("tree");tree.replaceChildren();
+  const error=document.createElement("div");error.className="empty error";
+  error.textContent=`Не удалось прочитать хранилище: ${e.message||e}`;tree.append(error);
+  status(`Ошибка сканирования: ${e.message||e}`,true);throw e;
+ }
+}
+function fileEntries(){return S.fileItems}
+function getFileIndexes(){
+ if(S.fileIndexes)return S.fileIndexes;
+ const byPath=new Map(),byName=new Map();
+ for(const entry of S.fileItems){
+  byPath.set(entry.path.toLowerCase(),entry);
+  const name=entry.name.toLowerCase();if(!byName.has(name))byName.set(name,[]);byName.get(name).push(entry);
+ }
+ S.fileIndexes={byPath,byName};return S.fileIndexes;
+}
+function buildVisibleTreeRows(){
+ const children=new Map();
+ for(const entry of S.files){
+  const slash=entry.path.lastIndexOf("/");const parent=slash>=0?entry.path.slice(0,slash):"";
+  if(!children.has(parent))children.set(parent,[]);
+  children.get(parent).push(entry);
+ }
+ const compare=(a,b)=>a.kind!==b.kind?(a.kind==="dir"?-1:1):a.name.localeCompare(b.name,"ru",{numeric:true,sensitivity:"base"});
+ for(const list of children.values())list.sort(compare);
+ const rows=[],stack=[{list:children.get("")||[],index:0,depth:0}];
+ while(stack.length){
+  const frame=stack[stack.length-1];
+  if(frame.index>=frame.list.length){stack.pop();continue;}
+  const entry=frame.list[frame.index++];rows.push({entry,depth:frame.depth});
+  if(entry.kind==="dir"&&!S.collapsed.has(entry.path)){
+   const nested=children.get(entry.path);
+   if(nested?.length)stack.push({list:nested,index:0,depth:frame.depth+1});
+  }
+ }
+ return rows;
+}
+function scheduleVirtualRender(){
+ if(S.treeFrame)return;
+ const run=()=>{S.treeFrame=0;renderVirtualWindow(false)};
+ S.treeFrame=window.requestAnimationFrame?window.requestAnimationFrame(run):setTimeout(run,16);
+}
+let treeDragEntry=null;
+function canDropDraggedEntry(destinationPath){
+ if(!treeDragEntry)return false;
+ const sourcePath=treeDragEntry.path;
+ if(destinationPath===sourcePath)return false;
+ if(treeDragEntry.kind==="dir"&&destinationPath.startsWith(sourcePath+"/"))return false;
+ const slash=sourcePath.lastIndexOf("/"),sourceParent=slash>=0?sourcePath.slice(0,slash):"";
+ return destinationPath!==sourceParent;
+}
+function clearTreeDrag(){
+ treeDragEntry=null;
+ const root=$("tree");root.classList.remove("drop-root","drag-active");
+ root.querySelectorAll(".tree-row.dragging,.tree-row.drop-target,.tree-row.drop-invalid").forEach(row=>row.classList.remove("dragging","drop-target","drop-invalid"));
+}
+function attachTreeDragSource(row,entry){
+ row.draggable=true;
+ row.addEventListener("dragstart",event=>{
+  if(event.target?.closest?.("button")){event.preventDefault();return;}
+  treeDragEntry={path:entry.path,kind:entry.kind};
+  if(event.dataTransfer){event.dataTransfer.effectAllowed="move";event.dataTransfer.setData("text/plain",entry.path);}
+  row.classList.add("dragging");
+  $("tree").classList.add("drag-active");
+  status(`Перемещение: ${entry.path}. Перетащи на папку или в пустую область дерева для переноса в корень.`);
+ });
+ row.addEventListener("dragend",()=>{
+  const hadEntry=!!treeDragEntry;clearTreeDrag();
+  if(hadEntry)status("Перетаскивание завершено.");
+ });
+}
+function attachFolderDropTarget(row,path){
+ row.addEventListener("dragover",event=>{
+  if(!treeDragEntry)return;
+  if(!canDropDraggedEntry(path)){row.classList.add("drop-invalid");row.classList.remove("drop-target");if(event.dataTransfer)event.dataTransfer.dropEffect="none";return;}
+  event.preventDefault();
+  if(event.dataTransfer)event.dataTransfer.dropEffect="move";
+  row.classList.add("drop-target");row.classList.remove("drop-invalid");
+ });
+ row.addEventListener("dragleave",event=>{
+  if(event.relatedTarget&&row.contains(event.relatedTarget))return;
+  row.classList.remove("drop-target","drop-invalid");
+ });
+ row.addEventListener("drop",event=>{
+  if(!treeDragEntry)return;
+  event.preventDefault();event.stopPropagation();
+  if(!canDropDraggedEntry(path)){
+   row.classList.remove("drop-target","drop-invalid");
+   status("Нельзя переместить элемент в самого себя, его потомка или в ту же папку.",true);
+   clearTreeDrag();return;
+  }
+  const dragged={...treeDragEntry};clearTreeDrag();
+  void moveEntry(dragged.path,dragged.kind,path);
+ });
+}
+function attachTreeRootDropTarget(){
+ const root=$("tree");
+ const isRootSurface=target=>S.treeMode==="tree"&&(target===root||target?.classList?.contains("tree-virtual"));
+ root.addEventListener("dragover",event=>{
+  if(!treeDragEntry||!isRootSurface(event.target))return;
+  if(!canDropDraggedEntry("")){if(event.dataTransfer)event.dataTransfer.dropEffect="none";return;}
+  event.preventDefault();
+  if(event.dataTransfer)event.dataTransfer.dropEffect="move";
+  root.classList.add("drop-root");
+ });
+ root.addEventListener("dragleave",event=>{
+  if(event.relatedTarget&&root.contains(event.relatedTarget))return;
+  root.classList.remove("drop-root");
+ });
+ root.addEventListener("drop",event=>{
+  if(!treeDragEntry||!isRootSurface(event.target))return;
+  event.preventDefault();event.stopPropagation();
+  if(!canDropDraggedEntry("")){clearTreeDrag();return;}
+  const dragged={...treeDragEntry};clearTreeDrag();
+  void moveEntry(dragged.path,dragged.kind,"");
+ });
+}
+attachTreeRootDropTarget();
+function renderTree(){
+ const root=$("tree");
+ updateCollapseButton();
+ if(S.query){S.treeMode="loading";root.replaceChildren();renderResults(root);return;}
+ if(S.treeMode!=="tree")root.scrollTop=0;
+ S.treeMode="tree";if(S.treeRowsDirty){S.treeRows=buildVisibleTreeRows();S.treeRowsDirty=false;}S.searchRows=[];
+ root.onscroll=scheduleVirtualRender;
+ renderVirtualWindow(true);
+}
+function renderVirtualWindow(reset=false){
+ const root=$("tree");if(!root)return;
+ if(S.treeMode==="tree"){
+  const rows=S.treeRows;const rowHeight=30;const previous=root.querySelector(".tree-virtual");
+  let spacer=previous;
+  if(!spacer){spacer=document.createElement("div");spacer.className="tree-virtual";root.replaceChildren(spacer);}
+  if(reset){spacer.style.height=(rows.length*rowHeight+6)+"px";spacer.replaceChildren();}
+  const height=root.clientHeight||500;const start=Math.max(0,Math.floor(root.scrollTop/rowHeight)-12);
+  const end=Math.min(rows.length,start+Math.ceil(height/rowHeight)+25);
+  spacer.replaceChildren();spacer.style.height=(rows.length*rowHeight+6)+"px";
+  for(let i=start;i<end;i++){
+   const {entry,depth}=rows[i];const row=document.createElement("div");row.className="tree-row virtual"+(entry.kind==="file"&&S.active===entry.path?" active":"");
+   row.style.top=(i*rowHeight)+"px";row.style.paddingLeft=(5+depth*14)+"px";
+   const twist=document.createElement("span");twist.className="twisty";twist.textContent=entry.kind==="dir"?(S.collapsed.has(entry.path)?"▸":"▾"):"";
+   const icon=document.createElement("span");icon.className="kind";icon.textContent=entry.kind==="dir"?"▰":isImageDocument(entry.path)?"▧":isVideoDocument(entry.path)?"▶":"▤";icon.title=entry.kind==="dir"?"Папка":isImageDocument(entry.path)?"Изображение":isVideoDocument(entry.path)?"Видео":"Файл";
+   const name=document.createElement("span");name.className="name";name.textContent=entry.name;name.title=entry.path;
+   row.append(twist,icon,name);spacer.append(row);
+   if(entry.kind==="dir"){
+    attachTreeDragSource(row,entry);attachFolderDropTarget(row,entry.path);
+    row.addEventListener("click",()=>{if(S.collapsed.has(entry.path))S.collapsed.delete(entry.path);else S.collapsed.add(entry.path);S.treeRowsDirty=true;renderTree()});
+    const more=document.createElement("button");more.type="button";more.className="tree-more";more.textContent="⋯";more.title="Действия с папкой";more.setAttribute("aria-label",`Действия с папкой ${entry.name}`);
+    more.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showFolderActions(entry.path,row,ev.clientX,ev.clientY)});row.append(more);
+    row.addEventListener("contextmenu",ev=>{ev.preventDefault();showFolderActions(entry.path,row,ev.clientX,ev.clientY)});
+   }else attachFileRowActions(row,entry.path);
+  }
+  return;
+ }
+ if(S.treeMode==="search"){
+  const rows=S.searchRows;const rowHeight=56;let spacer=root.querySelector(".tree-virtual");
+  if(!spacer){spacer=document.createElement("div");spacer.className="tree-virtual";root.replaceChildren(spacer);}
+  const height=root.clientHeight||500;const start=Math.max(0,Math.floor(root.scrollTop/rowHeight)-8);
+  const end=Math.min(rows.length,start+Math.ceil(height/rowHeight)+17);
+  spacer.replaceChildren();spacer.style.height=(rows.length*rowHeight+4)+"px";
+  for(let i=start;i<end;i++){
+   const item=rows[i];const row=document.createElement("div");row.className="result virtual";row.style.top=(i*rowHeight)+"px";
+   const title=document.createElement("strong");title.textContent=item.path.split("/").at(-1);title.title=item.path;
+   const desc=document.createElement("small");desc.textContent=item.preview||item.tags?.map(t=>"#"+t).join(" ")||"";
+   row.append(title,desc);row.addEventListener("click",()=>openFile(item.path));spacer.append(row);
+  }
+ }
+}
+function attachFileRowActions(row,path){
+ attachTreeDragSource(row,{kind:"file",path});
+ let pressTimer=0,startX=0,startY=0,longPressed=false;
+ row.addEventListener("click",()=>{if(longPressed){longPressed=false;return;}openFile(path)});
+ row.addEventListener("contextmenu",ev=>{ev.preventDefault();longPressed=true;showFileActions(path,row,ev.clientX,ev.clientY);setTimeout(()=>{longPressed=false},800)});
+ row.addEventListener("pointerdown",ev=>{if(ev.pointerType!=="touch"&&ev.pointerType!=="pen")return;startX=ev.clientX;startY=ev.clientY;longPressed=false;clearTimeout(pressTimer);pressTimer=setTimeout(()=>{longPressed=true;showFileActions(path,row,startX,startY)},560)});
+ row.addEventListener("pointermove",ev=>{if(Math.abs(ev.clientX-startX)>10||Math.abs(ev.clientY-startY)>10)clearTimeout(pressTimer)});
+ ["pointerup","pointercancel","pointerleave"].forEach(type=>row.addEventListener(type,()=>clearTimeout(pressTimer)));
+}
+async function renderResults(root){
+ const query=S.query.trim();const version=++S.searchVersion;
+ const loading=document.createElement("div");loading.className="loading";const spinner=document.createElement("span");spinner.className="spinner";const label=document.createElement("span");label.textContent="Подготавливаю поиск…";loading.append(spinner,label);root.append(loading);
+ root.onscroll=scheduleVirtualRender;
+ try{
+  if(S.indexPromise)await S.indexPromise;
+  else if(!S.indexReady)await scheduleIndexSync();
+  if(version!==S.searchVersion||query!==S.query)return;
+  const tokens=S.searchMode==="tags"?tokenizeSearchText(query.replace(/^#/ ,"")):tokenizeSearchText(query);
+  if(!tokens.length){S.searchRows=[];S.treeMode="search";root.replaceChildren();const hint=document.createElement("div");hint.className="empty";hint.textContent="Введи минимум два символа для поиска.";root.append(hint);return;}
+  const paths=await searchIndexPaths(query,S.searchMode,version);
+  if(version!==S.searchVersion||query!==S.query)return;
+  S.searchRows=paths.map(path=>S.noteMeta.get(path)).filter(Boolean).sort((a,b)=>a.path.localeCompare(b.path,"ru"));
+  S.treeMode="search";root.scrollTop=0;
+  if(!S.searchRows.length){root.replaceChildren();const n=document.createElement("div");n.className="empty";n.textContent="Совпадений не найдено.";root.append(n);return;}
+  status(`Найдено: ${S.searchRows.length.toLocaleString("ru-RU")} заметок.`);renderVirtualWindow(true);
+ }catch(e){
+  if(version!==S.searchVersion)return;
+  root.replaceChildren();const n=document.createElement("div");n.className="empty error";n.textContent=`Поиск не удался: ${e.message||e}`;root.append(n);status(`Ошибка поиска: ${e.message||e}`,true);
+ }
+}
+function renderTabs(){
+ const tabs=$("tabs");tabs.replaceChildren();
+ for(const tab of S.openTabs){
+  const path=tab.path,active=path===S.active,wrap=document.createElement("div");wrap.className="tab-item"+(active?" active":"");
+  const b=document.createElement("button");b.type="button";b.className="tab"+(active?" active":"");b.textContent=path.split("/").at(-1)+(S.dirty.has(path)?" •":"");b.title=path;b.setAttribute("aria-current",active?"page":"false");b.addEventListener("click",()=>{void activateTab(path)});
+  const close=document.createElement("button");close.type="button";close.className="tab-close";close.textContent="×";close.title=`Закрыть вкладку ${path}`;close.setAttribute("aria-label",`Закрыть вкладку ${path}`);close.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();void closeTab(path)});
+  wrap.append(b,close);tabs.append(wrap);
+ }
+}
+async function closeTab(path){
+ const index=S.openTabs.findIndex(tab=>tab.path===path);if(index<0)return;
+ if(S.dirty.has(path)){
+  if(path===S.active&&S.editor)readActiveFromEditor();
+  const saved=path===S.active?await saveCurrent():await saveAll();
+  if(!saved||S.dirty.has(path)){status(`Вкладка «${path}» не закрыта: изменения не удалось сохранить.`,true);return;}
+ }
+ const wasActive=S.active===path;S.openTabs.splice(index,1);S.dirty.delete(path);
+ if(!wasActive){renderTabs();return;}
+ S.active=null;S.editor=null;S.frontmatter="";S.body="";
+ const next=S.openTabs[Math.min(index,S.openTabs.length-1)];
+ if(next){await activateTab(next.path);}
+ else{
+  clearTimeout(S.saveTimer);S.saveTimer=0;S.sourceMode=false;S.codeEditMode=false;enableDoc(false);renderTabs();showWelcome("Все вкладки закрыты","Открой заметку слева, чтобы продолжить работу.");$("path").textContent="Нет открытой заметки";$("statusStats").textContent="";status("Все вкладки закрыты.");
+ }
+}
+function appendPropertyValue(container,value){
+ const text=String(value??"");
+ const token=/\[\[[^\]]+\]\]|\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s,<>]+/g;
+ let last=0,m;
+ while((m=token.exec(text))){
+  if(m.index>last)container.append(document.createTextNode(text.slice(last,m.index)));
+  const raw=m[0];const a=document.createElement("a");
+  if(raw.startsWith("[[")){
+   const target=raw.slice(2,-2);a.href="#";a.contentEditable="false";a.dataset.wikilink=target;a.textContent=target.includes("|")?target.split("|").slice(1).join("|"):target.split("|")[0];
+  }else if(raw.startsWith("[")){
+   const link=raw.match(/^\[([^\]]+)\]\(([^)]+)\)$/);const label=link?.[1]||raw;const target=link?.[2]||"";
+   if(isExternalUrl(target)){a.href="#";a.dataset.externalLink=normalizeExternalUrl(target);}
+   else{a.href="#";a.dataset.filelink=target;}
+   a.textContent=label;
+  }else{const href=normalizeExternalUrl(raw.replace(/[.)]+$/g,""));if(href){a.href="#";a.dataset.externalLink=href;}else{container.append(document.createTextNode(raw));last=token.lastIndex;continue;}a.textContent=raw;}
+  container.append(a);last=token.lastIndex;
+ }
+ if(last<text.length)container.append(document.createTextNode(text.slice(last)));
+}
+function copyIconSvg(copied=false){
+ return copied
+  ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>'
+  : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+}
+async function copyTextToClipboard(text){
+ if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+  try{await navigator.clipboard.writeText(text);return;}catch(error){}
+ }
+ const textarea=document.createElement("textarea");
+ textarea.value=text;textarea.setAttribute("readonly","");
+ textarea.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+ document.body.append(textarea);textarea.select();textarea.setSelectionRange(0,textarea.value.length);
+ const copied=document.execCommand("copy");textarea.remove();
+ if(!copied)throw new Error("Браузер не разрешил доступ к буферу обмена");
+}
+function attachCodeCopyButtons(root){
+ if(!root)return;
+ root.querySelectorAll("pre").forEach(pre=>{
+  if(pre.querySelector(":scope > .code-copy"))return;
+  const button=document.createElement("button");
+  button.type="button";button.className="code-copy";button.contentEditable="false";
+  button.title="Скопировать код";button.setAttribute("aria-label","Скопировать содержимое блока кода");
+  button.innerHTML=copyIconSvg(false);
+  button.addEventListener("pointerdown",event=>event.preventDefault());
+  pre.append(button);
+ });
+ root.querySelectorAll("textarea.code-edit").forEach(textarea=>{
+  const wrap=textarea.parentElement;
+  if(!wrap||!wrap.classList.contains("code-edit-wrap")||wrap.querySelector(":scope > .code-copy"))return;
+  const button=document.createElement("button");
+  button.type="button";button.className="code-copy";button.title="Скопировать код";
+  button.setAttribute("aria-label","Скопировать содержимое редактора кода");
+  button.innerHTML=copyIconSvg(false);
+  button.addEventListener("pointerdown",event=>event.preventDefault());
+  wrap.append(button);
+ });
+ if(root.dataset.codeCopyHandler==="true")return;
+ root.dataset.codeCopyHandler="true";
+ root.addEventListener("click",async event=>{
+  const button=event.target instanceof Element?event.target.closest(".code-copy"):null;
+  if(!button||!root.contains(button))return;
+  event.preventDefault();event.stopPropagation();
+  const pre=button.closest("pre");const code=pre?.querySelector("code");
+  const editor=button.closest(".code-edit-wrap")?.querySelector("textarea.code-edit");
+  const content=code?(code.textContent??""):(editor?.value??null);
+  if(content===null)return;
+  try{
+   await copyTextToClipboard(content);
+   button.classList.add("copied");button.innerHTML=copyIconSvg(true);
+   button.title="Скопировано";button.setAttribute("aria-label","Скопировано");
+   status("Содержимое блока скопировано в буфер обмена.");
+   setTimeout(()=>{
+    if(!button.isConnected)return;
+    button.classList.remove("copied");button.innerHTML=copyIconSvg(false);
+    button.title="Скопировать код";button.setAttribute("aria-label","Скопировать содержимое блока кода");
+   },1300);
+  }catch(error){status(`Не удалось скопировать: ${error.message||error}`,true);}
+ });
+}
+
+function appendFileInfo(panel){
+ if(!S.active)return;
+ const path=S.active,tab=current(),meta=S.noteMeta.get(path)||{};
+ const section=document.createElement("section");section.className="right-panel-section";
+ const heading=document.createElement("h3");heading.textContent="Информация о файле";section.append(heading);
+ const rows=[
+  ["Название",path.split("/").at(-1)],
+  ["Путь",path],
+  ["Тип",isMediaDocument(path)?(isVideoDocument(path)?"Видео":"Изображение"):isCodeDocument(path)?codeDocumentType(path).toUpperCase():(/\.md$/i.test(path)?"Markdown":(path.split(".").at(-1)||"Файл").toUpperCase())],
+  ["Размер",formatBytes(tab?.mediaSize??meta.size??0)]
+ ];
+ const modified=tab?.mediaLastModified??meta.lastModified;
+ if(modified)rows.push(["Изменён",new Date(modified).toLocaleString("ru-RU")]);
+ for(const [key,value] of rows){
+  const row=document.createElement("div");row.className="file-info-row";
+  const label=document.createElement("span");label.className="file-info-key";label.textContent=key;
+  const val=document.createElement("span");val.className="file-info-value"+(key==="Путь"?" path-value":"");val.textContent=String(value??"—");
+  row.append(label,val);section.append(row);
+ }
+ const tags=isMediaDocument(path)?[]:[...new Set(extractTags(S.body,S.frontmatter).map(tag=>String(tag).replace(/^#/,"").trim()).filter(Boolean))];
+ if(tags.length){
+  const row=document.createElement("div");row.className="file-info-row";
+  const label=document.createElement("span");label.className="file-info-key";label.textContent="Теги";
+  const val=document.createElement("div");val.className="file-info-value taglist";
+  for(const tag of tags){const chip=document.createElement("button");chip.type="button";chip.className="tagchip";chip.textContent="#"+tag;chip.addEventListener("click",()=>searchForTag(tag));val.append(chip);}
+  row.append(label,val);section.append(row);
+ }
+ panel.append(section);
+}
+function appendFrontmatterInfo(panel){
+ if(!S.frontmatter||isMediaDocument(S.active)||isCodeDocument(S.active))return;
+ const attrs=parseYamlLite(S.frontmatter),entries=Object.entries(attrs);
+ if(!entries.length)return;
+ const properties=document.createElement("section");properties.className="right-panel-section note-properties";
+ const heading=document.createElement("h3");heading.textContent="Свойства заметки";properties.append(heading);
+ for(const [key,value] of entries){
+  const row=document.createElement("div");row.className="property-row";
+  const name=document.createElement("span");name.className="property-name";name.textContent=key;
+  const val=document.createElement("span");val.className="property-value";
+  if(key.toLowerCase()==="tags"){
+   const tagValues=(Array.isArray(value)?value:String(value??"").replace(/^\[|\]$/g,"").split(/[\s,]+/)).map(item=>String(item).replace(/^#/,"").trim()).filter(Boolean);
+   tagValues.forEach(tag=>{const chip=document.createElement("button");chip.type="button";chip.className="property-chip";chip.textContent="#"+tag;chip.title=`Искать заметки с тегом #${tag}`;chip.addEventListener("click",()=>searchForTag(tag));val.append(chip)});
+  }else appendPropertyValue(val,(Array.isArray(value)?value:[value]).map(String).join(", "));
+  row.append(name,val);properties.append(row);
+ }
+ properties.addEventListener("click",e=>handleLinkClick(e,properties,"yaml"));
+ panel.append(properties);
+}
+function prepareRightPanel(){
+ const panel=$("rightPanel");panel.replaceChildren();
+ if(!S.active)return panel;
+ appendFileInfo(panel);
+ appendFrontmatterInfo(panel);
+ return panel;
+}
+
+function makeEditor(){
+ const area=$("editorArea");
+ const panel=prepareRightPanel();
+ area.querySelectorAll("img[data-object-url],video[data-object-url]").forEach(media=>{try{URL.revokeObjectURL(media.dataset.objectUrl)}catch(error){}});
+ area.replaceChildren();
+ if(isMediaDocument(S.active)){
+  const figure=document.createElement("figure");figure.className="image-preview";
+  let media;
+  if(isVideoDocument(S.active)){media=document.createElement("video");media.controls=true;media.playsInline=true;media.preload="metadata";media.dataset.mediaPath=S.active;}
+  else{media=document.createElement("img");media.dataset.imagePath=S.active;media.alt=S.active.split("/").at(-1);media.draggable=false;}
+  const caption=document.createElement("figcaption");caption.textContent=`${S.active} · ${formatBytes(current()?.mediaSize||0)}`;
+  figure.append(media,caption);area.append(figure);loadEmbeddedMedia(figure);S.editor=null;appendBacklinks(panel);return;
+ }
+ if(isCodeDocument(S.active)){
+  const type=codeDocumentType(S.active);
+  if(S.codeEditMode){
+   const ta=document.createElement("textarea");ta.className="code-edit";ta.spellcheck=false;ta.value=S.body;
+   ta.addEventListener("input",()=>{S.body=ta.value;markDirty()});
+   ta.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveCurrent()}if(e.key==="Tab"){e.preventDefault();const a=ta.selectionStart,b=ta.selectionEnd;ta.setRangeText("  ",a,b,"end");ta.dispatchEvent(new Event("input"));}});
+   const wrap=document.createElement("div");wrap.className="code-edit-wrap";wrap.append(ta);area.append(wrap);attachCodeCopyButtons(area);S.editor=ta;
+  }else{
+   const pre=document.createElement("pre");pre.className="code-view";pre.dataset.language=type;
+   const code=document.createElement("code");code.className=`language-${type}`;
+   code.innerHTML=type==="json"?highlightCode(S.body,"json"):highlightCode(S.body,type);
+   pre.append(code);area.append(pre);attachCodeCopyButtons(area);S.editor=null;
+  }
+  return;
+ }
+ if(S.sourceMode){
+  const ta=document.createElement("textarea");ta.style.cssText="width:100%;min-height:100%;height:100%;resize:none;background:transparent;color:var(--text);border:0;outline:0;font:13px/1.7 ui-monospace,monospace;padding:4px;";ta.value=S.frontmatter?S.frontmatter+"\n"+S.body:S.body;
+  ta.addEventListener("input",()=>{const p=splitFrontmatter(ta.value);S.frontmatter=p.front;S.body=p.body;markDirty()});
+  ta.addEventListener("paste",handleImagePaste);
+  ta.addEventListener("dragover",event=>{if(event.dataTransfer?.types?.includes("Files"))event.preventDefault()});
+  ta.addEventListener("drop",handleSafeDrop);
+  area.append(ta);S.editor=ta;appendOutgoingLinks(panel);appendBacklinks(panel);return;
+ }
+ const ed=document.createElement("div");ed.className="editor";ed.contentEditable="true";ed.spellcheck=true;ed.setAttribute("role","textbox");ed.setAttribute("aria-multiline","true");ed.innerHTML=markdownToHtml(S.body);
+ ed.addEventListener("input",e=>{
+  if(e.target instanceof HTMLInputElement&&e.target.classList.contains("task-checkbox"))return;
+  autoformatMarkdown(ed,e);
+  S.body=htmlToMarkdown(ed);markDirty();decorateWikiLinks(ed);
+ });
+ ed.addEventListener("change",e=>{
+  if(e.target instanceof HTMLInputElement&&e.target.classList.contains("task-checkbox")){
+   e.target.setAttribute("aria-label",e.target.checked?"Отметить как невыполненное":"Отметить как выполненное");
+   S.body=htmlToMarkdown(ed);markDirty();
+  }
+ });
+ ed.addEventListener("paste",handleImagePaste);
+ ed.addEventListener("dragover",e=>{if(e.dataTransfer?.types?.some(type=>type==="Files"||type==="text/html"||type==="text/plain"))e.preventDefault();});
+ ed.addEventListener("drop",handleSafeDrop);
+ ed.addEventListener("click",e=>handleLinkClick(e,ed,"editor"));
+ // На некоторых сенсорных браузерах contenteditable может перехватить касание
+ // как установку курсора. Оставляем touch-fallback и подавляем последующий click.
+ ed.addEventListener("pointerup",e=>{
+  if(e.pointerType!=="touch")return;
+  const a=e.target instanceof Element?e.target.closest("a[data-wikilink],a[data-filelink],a[data-external-link]"):null;
+  if(!a||!ed.contains(a))return;
+  S.lastTouchLinkAt=Date.now();
+  e.preventDefault();
+  handleLinkClick(e,ed,"editor");
+ });
+ ed.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveCurrent();return}
+  if(e.key==="Tab"){e.preventDefault();document.execCommand("insertText",false,"  ");return}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="b"){e.preventDefault();document.execCommand("bold");return}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="i"){e.preventDefault();document.execCommand("italic");return}
+  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){
+   if(splitHeadingOnEnter(ed,e)||startFencedCodeOnEnter(ed,e)||closeFencedCodeOnEnter(ed,e))return;
+  }
+ });
+ area.append(ed);S.editor=ed;
+ attachCodeCopyButtons(ed);
+ const usedIds=new Set();
+ ed.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h=>{
+  if(!h.id){const base=slugifyHeading(h.textContent)||"section";let id=base,n=2;while(usedIds.has(id))id=`${base}-${n++}`;h.id=id;}
+  usedIds.add(h.id);
+ });
+ decorateWikiLinks(ed);loadEmbeddedMedia(ed);appendOutgoingLinks(panel);appendBacklinks(panel);
+}
+const CODE_KEYWORDS={
+ kotlin:"as break class continue do else false for fun if in interface is null object package return super this throw true try typealias typeof val var when while by catch constructor delegate dynamic field file finally get import init param property receiver set setparam where actual abstract annotation companion const crossinline data enum expect external final infix inline inner internal lateinit noinline open operator out override private protected public reified sealed suspend tailrec vararg",
+ java:"abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null",
+ javascript:"as async await break case catch class const continue debugger default delete do else export extends false finally for from function get if import in instanceof let new null of return set static super switch this throw true try typeof undefined var void while with yield",
+ typescript:"abstract any as asserts async await boolean break case catch class const constructor continue declare default delete do else enum export extends false finally for from function get if implements import in infer instanceof interface is keyof let module namespace never new null number object package private protected public readonly require return set static string super switch symbol this throw true try type typeof undefined unique unknown var void while yield",
+ python:"and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield",
+ bash:"case do done elif else esac fi for function if in select then time until while coproc local readonly declare export return shift",
+ sql:"add all alter as asc begin between by case cast check column commit constraint create cross current_date current_time database default delete desc distinct drop else end except exists false fetch for foreign from full grant group having if in index inner insert intersect into is join key left like limit not null offset on or order outer primary procedure references right rollback row select set table then true truncate union unique update using values view when where with"
+};
+const CODE_TYPE_WORDS=new Set("Any AnyRef Boolean Byte Char Character Class Double Float Int Integer Long Object String Unit Void List MutableList Map HashMap Set Array Bundle Context Activity ViewModel Flow StateFlow SharedFlow Result Either Date BigDecimal BigInteger JSONObject JSONArray File Path Uri Intent Response Request MutableStateFlow MutableSharedFlow".split(" "));
+function codeLangAlias(language){const lang=String(language||"").toLowerCase();return ({kt:"kotlin",kts:"kotlin",js:"javascript",jsx:"javascript",mjs:"javascript",ts:"typescript",tsx:"typescript",py:"python",sh:"bash",shell:"bash",zsh:"bash",yml:"yaml",patch:"diff"})[lang]||lang||"text";}
+function highlightDiff(source){
+ return String(source).split("\n").map(line=>{
+  const escaped=safe(line);let cls="diff-context";
+  if(/^(?:\+\+\+|---)(?:\s|$)/.test(line))cls="diff-meta";
+  else if(/^\+/.test(line))cls="diff-add";
+  else if(/^-/.test(line))cls="diff-del";
+  else if(/^@@/.test(line)||/^\*\*\*/.test(line))cls="diff-hunk";
+  else if(/^(?:diff --git|index |new file mode|deleted file mode|similarity index|rename from|rename to|\\ No newline)/.test(line))cls="diff-meta";
+  return `<span class="${cls}">${escaped||" "}</span>`;
+ }).join("\n");
+}
+function highlightCode(source,language="text"){
+ const lang=codeLangAlias(language),text=String(source??"");
+ if(lang==="diff")return highlightDiff(text);
+ if(["text","plaintext","txt"].includes(lang))return safe(text);
+ const keywords=new Set((CODE_KEYWORDS[lang]||"").split(/\s+/).filter(Boolean));
+ const pattern=/"""[\s\S]*?"""|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|@[A-Za-z_$][\w$.]*|[A-Za-z_$][\w$]*|[{}\[\];(),.:]|[+\-*\/%=!<>?:&|^~]+|\s+|./g;
+ let out="",match,previousWord="";
+ while((match=pattern.exec(text))){
+  const token=match[0];let cls="";
+  if(/^\s+$/.test(token)){out+=token;continue;}
+  if(token.startsWith("/*")||token.startsWith("//"))cls="tok-comment";
+  else if(token.startsWith('"')||token.startsWith("'")||token.startsWith("`")){
+   if(lang==="json"&&/^\s*:/.test(text.slice(pattern.lastIndex)))cls="tok-key";else cls="tok-string";
+  }else if(/^\d/.test(token))cls="tok-number";
+  else if(token.startsWith("@"))cls="tok-annotation";
+  else if(/^[A-Za-z_$]/.test(token)){
+   const lower=token.toLowerCase();
+   if(["true","false"].includes(lower))cls="tok-boolean";
+   else if(["null","none","undefined","nil"].includes(lower))cls="tok-null";
+   else if(keywords.has(token)||keywords.has(lower))cls="tok-keyword";
+   else if(["class","interface","object","enum","extends","implements","new","data"].includes(previousWord))cls="tok-type";
+   else if(CODE_TYPE_WORDS.has(token)&&["kotlin","java"].includes(lang))cls="tok-type";
+   else if(/^\s*\(/.test(text.slice(pattern.lastIndex)))cls="tok-function";
+   previousWord=token;
+  }else if(/^[+\-*\/%=!<>?:&|^~]/.test(token))cls="tok-operator";
+  else if(/^[{}\[\];(),.:]$/.test(token))cls="tok-punctuation";
+  out+=cls?`<span class="${cls}">${safe(token)}</span>`:safe(token);
+ }
+ return out;
+}
+function renderCodeBlock(source,language=""){
+ const lang=codeLangAlias(language);return `<pre data-language="${safe(lang)}"><code class="language-${safe(lang)}">${highlightCode(source,lang)}</code></pre>`;
+}
+const IMAGE_MEDIA_EXTENSIONS=new Set(["png","jpg","jpeg","gif","webp","avif","bmp","heic","heif","tif","tiff","dng"]);
+const VIDEO_MEDIA_EXTENSIONS=new Set(["mp4","m4v","mov","webm","ogv","ogg","3gp","3g2","mkv","avi","mpg","mpeg","wmv","flv","mts","m2ts","ts"]);
+const MEDIA_MIME_EXTENSIONS={"image/png":"png","image/jpeg":"jpg","image/gif":"gif","image/webp":"webp","image/avif":"avif","image/bmp":"bmp","image/heic":"heic","image/heif":"heif","image/tiff":"tiff","video/mp4":"mp4","video/x-m4v":"m4v","video/quicktime":"mov","video/webm":"webm","video/ogg":"ogv","video/3gpp":"3gp","video/3gpp2":"3g2","video/x-matroska":"mkv","video/x-msvideo":"avi","video/mpeg":"mpeg","video/x-ms-wmv":"wmv","video/x-flv":"flv","video/mp2t":"ts"};
+function mediaExtension(path){return String(path||"").split("/").at(-1).split(".").at(-1).toLowerCase();}
+function isImageDocument(path){return IMAGE_MEDIA_EXTENSIONS.has(mediaExtension(path));}
+function isVideoDocument(path){return VIDEO_MEDIA_EXTENSIONS.has(mediaExtension(path));}
+function isMediaDocument(path){return isImageDocument(path)||isVideoDocument(path);}
+function mediaMimeForPath(path){const ext=mediaExtension(path);return ({png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",avif:"image/avif",bmp:"image/bmp",heic:"image/heic",heif:"image/heif",tif:"image/tiff",tiff:"image/tiff",dng:"image/x-adobe-dng",mp4:"video/mp4",m4v:"video/x-m4v",mov:"video/quicktime",webm:"video/webm",ogv:"video/ogg",ogg:"video/ogg", "3gp":"video/3gpp","3g2":"video/3gpp2",mkv:"video/x-matroska",avi:"video/x-msvideo",mpg:"video/mpeg",mpeg:"video/mpeg",wmv:"video/x-ms-wmv",flv:"video/x-flv",mts:"video/mp2t",m2ts:"video/mp2t",ts:"video/mp2t"})[ext]||"";}
+function mediaMimeForFile(file,path){
+ const type=String(file?.type||"").toLowerCase().split(";")[0].trim();
+ if(type.startsWith("image/")&&!/svg|xml/i.test(type))return type;
+ if(type.startsWith("video/"))return type;
+ if(!type||type==="application/octet-stream")return mediaMimeForPath(path||file?.name);
+ return "";
+}
+function isSupportedMediaFile(file){
+ if(!file)return false;
+ const type=String(file.type||"").toLowerCase().split(";")[0].trim();
+ if(type.startsWith("image/"))return !/svg|xml/i.test(type);
+ if(type.startsWith("video/"))return true;
+ const ext=mediaExtension(file.name);
+ return IMAGE_MEDIA_EXTENSIONS.has(ext)||VIDEO_MEDIA_EXTENSIONS.has(ext);
+}
+function mediaKind(pathOrFile){
+ const value=typeof pathOrFile==="string"?pathOrFile:(pathOrFile?.name||"");
+ const type=typeof pathOrFile==="string"?"":String(pathOrFile?.type||"").toLowerCase();
+ return type.startsWith("video/")||isVideoDocument(value)?"video":"image";
+}
+function formatBytes(bytes){const value=Number(bytes)||0;if(value<1024)return `${value} Б`;if(value<1024*1024)return `${(value/1024).toFixed(1)} КБ`;return `${(value/1024/1024).toFixed(2)} МБ`;}
+function codeDocumentType(path){const ext=String(path||"").split(".").at(-1).toLowerCase();return ({json:"json",diff:"diff",patch:"diff"})[ext]||"";}
+function isCodeDocument(path){return !!codeDocumentType(path);}
+
+function currentCaret(editor){
+ const selection=window.getSelection();
+ if(!selection||!selection.rangeCount||!selection.isCollapsed)return null;
+ const node=selection.anchorNode;
+ if(!node||!editor.contains(node))return null;
+ return {selection,node,offset:selection.anchorOffset,element:node.nodeType===Node.ELEMENT_NODE?node:node.parentElement};
+}
+function caretTextOffset(container,node,offset){
+ const range=document.createRange();
+ try{range.selectNodeContents(container);range.setEnd(node,offset);return range.toString().length;}catch(error){return null;}
+}
+function setCaretAtTextOffset(container,offset,selection=window.getSelection()){
+ if(!selection)return false;
+ const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT,{
+  acceptNode(node){return node.parentElement?.closest('[contenteditable="false"]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}
+ });
+ let node,remaining=Math.max(0,offset),last=null;
+ while((node=walker.nextNode())){
+  last=node;
+  if(remaining<=node.nodeValue.length){const range=document.createRange();range.setStart(node,remaining);range.collapse(true);selection.removeAllRanges();selection.addRange(range);return true;}
+  remaining-=node.nodeValue.length;
+ }
+ const range=document.createRange();
+ if(last)range.setStart(last,last.nodeValue.length);
+ else range.setStart(container,container.childNodes.length);
+ range.collapse(true);selection.removeAllRanges();selection.addRange(range);return true;
+}
+function setCaretAfter(node,selection=window.getSelection()){
+ if(!node||!node.parentNode||!selection)return false;
+ const range=document.createRange();range.setStartAfter(node);range.collapse(true);selection.removeAllRanges();selection.addRange(range);return true;
+}
+function moveBlockContent(block,target,prefixLength,oldCaretOffset){
+ const first=block.firstChild;
+ if(!first||first.nodeType!==Node.TEXT_NODE||!first.nodeValue.startsWith(block.dataset.liveMarker||""))return false;
+ first.deleteData(0,prefixLength);
+ while(block.firstChild)target.append(block.firstChild);
+ if(!target.firstChild)target.append(document.createTextNode(""));
+ block.replaceWith(target);
+ setCaretAtTextOffset(target,Math.max(0,oldCaretOffset-prefixLength));
+ return true;
+}
+function autoformatMarkdownBlock(editor){
+ const caret=currentCaret(editor);if(!caret)return false;
+ const block=caret.element?.closest("p,div");
+ if(!block||!editor.contains(block)||block.parentElement!==editor||block.closest("li,blockquote,pre"))return false;
+ const first=block.firstChild;
+ if(!first||first.nodeType!==Node.TEXT_NODE)return false;
+ const raw=first.nodeValue;
+ const oldOffset=caretTextOffset(block,caret.node,caret.offset);
+ if(oldOffset===null||oldOffset<0)return false;
+ const heading=raw.match(/^(#{1,6})[ \t]+/);
+ if(heading){
+  const target=document.createElement(`h${heading[1].length}`);
+  first.deleteData(0,heading[0].length);
+  while(block.firstChild)target.append(block.firstChild);
+  if(!target.firstChild)target.append(document.createTextNode(""));
+  block.replaceWith(target);setCaretAtTextOffset(target,Math.max(0,oldOffset-heading[0].length));return true;
+ }
+ const task=raw.match(/^([-*+])[ \t]+\[([ xX])\](?:[ \t]+|$)/);
+ if(task){
+  const list=document.createElement("ul"),item=document.createElement("li"),checkbox=document.createElement("input");
+  checkbox.type="checkbox";checkbox.className="task-checkbox";checkbox.contentEditable="false";
+  checkbox.checked=task[2].toLowerCase()==="x";
+  checkbox.setAttribute("aria-label",checkbox.checked?"Отметить как невыполненное":"Отметить как выполненное");
+  item.className="task-list-item";item.append(checkbox);
+  first.deleteData(0,task[0].length);
+  while(block.firstChild)item.append(block.firstChild);
+  if(item.childNodes.length===1)item.append(document.createTextNode(""));
+  list.append(item);block.replaceWith(list);
+  setCaretAtTextOffset(item,Math.max(0,oldOffset-task[0].length));return true;
+ }
+ const quote=raw.match(/^>[ \t]+/);
+ if(quote){
+  const wrapper=document.createElement("blockquote"),paragraph=document.createElement("p");
+  first.deleteData(0,quote[0].length);
+  while(block.firstChild)paragraph.append(block.firstChild);
+  if(!paragraph.firstChild)paragraph.append(document.createTextNode(""));
+  wrapper.append(paragraph);block.replaceWith(wrapper);
+  setCaretAtTextOffset(paragraph,Math.max(0,oldOffset-quote[0].length));return true;
+ }
+ if(oldOffset===raw.length&&/^(?:---+|___+|\*\*\*+)$/.test(raw.trim())){
+  const rule=document.createElement("hr"),paragraph=document.createElement("p");paragraph.append(document.createElement("br"));
+  block.replaceWith(rule);rule.after(paragraph);const range=document.createRange();range.setStart(paragraph,0);range.collapse(true);caret.selection.removeAllRanges();caret.selection.addRange(range);return true;
+ }
+ const listMarker=raw.match(/^([-*+]|\d+[.)])[ \t]+/);
+ if(listMarker){
+  const ordered=/^\d/.test(listMarker[1]),list=document.createElement(ordered?"ol":"ul"),item=document.createElement("li");
+  first.deleteData(0,listMarker[0].length);
+  while(block.firstChild)item.append(block.firstChild);
+  if(!item.firstChild)item.append(document.createTextNode(""));
+  list.append(item);block.replaceWith(list);
+  setCaretAtTextOffset(item,Math.max(0,oldOffset-listMarker[0].length));return true;
+ }
+ return false;
+}
+function autoformatMarkdownInline(editor){
+ const caret=currentCaret(editor);if(!caret||caret.node.nodeType!==Node.TEXT_NODE)return false;
+ const textNode=caret.node,parent=textNode.parentElement;
+ if(!parent||parent.closest("pre,code,[contenteditable=\"false\"]"))return false;
+ const raw=textNode.nodeValue;if(!raw||!raw.trim())return false;
+ const rendered=inlineMd(raw),plain=safe(raw);
+ if(rendered===plain)return false;
+ const holder=document.createElement("span");holder.innerHTML=rendered;
+ const fragment=document.createDocumentFragment(),inserted=[...holder.childNodes];
+ if(!inserted.length)return false;
+ const last=inserted[inserted.length-1];inserted.forEach(node=>fragment.append(node));
+ const endOffset=caret.offset===raw.length;
+ const prefixHolder=document.createElement("span");prefixHolder.innerHTML=inlineMd(raw.slice(0,caret.offset));
+ const visibleOffset=prefixHolder.textContent.length;
+ textNode.replaceWith(fragment);
+ if(endOffset)setCaretAfter(last);
+ else setCaretAtTextOffset(parent,visibleOffset);
+ if(inserted.some(node=>node.nodeType===Node.ELEMENT_NODE&&(node.matches("img,video")||node.querySelector?.("img,video"))))void loadEmbeddedMedia(parent);
+ return true;
+}
+function autoformatMarkdown(editor,event){
+ if(event?.isComposing||event?.inputType==="insertCompositionText")return false;
+ // Блочные маркеры преобразуются первыми, затем обрабатывается inline-разметка
+ // уже внутри нового блока (например, ## **Заголовок**).
+ const blockChanged=autoformatMarkdownBlock(editor);
+ const inlineChanged=autoformatMarkdownInline(editor,event);
+ return blockChanged||inlineChanged;
+}
+function splitHeadingOnEnter(editor,event){
+ const caret=currentCaret(editor);if(!caret)return false;
+ const heading=caret.element?.closest("h1,h2,h3,h4,h5,h6");
+ if(!heading||!editor.contains(heading)||heading.parentElement!==editor)return false;
+ const tailRange=document.createRange();tailRange.selectNodeContents(heading);
+ try{tailRange.setStart(caret.node,caret.offset);}catch(error){return false;}
+ event.preventDefault();
+ const tail=tailRange.extractContents();
+ // Не оставляем пустой заголовок без позиции курсора: следующий ввод должен
+ // попадать в обычный абзац, а не наследовать формат H1–H6.
+ if(!heading.firstChild)heading.append(document.createElement("br"));
+ const paragraph=document.createElement("p");
+ if(tail.childNodes.length)paragraph.append(tail);else paragraph.append(document.createElement("br"));
+ heading.after(paragraph);
+ const range=document.createRange();
+ if(paragraph.firstChild?.nodeType===Node.TEXT_NODE)range.setStart(paragraph.firstChild,0);
+ else range.setStart(paragraph,0);
+ range.collapse(true);caret.selection.removeAllRanges();caret.selection.addRange(range);
+ return true;
+}
+function startFencedCodeOnEnter(editor,event){
+ const caret=currentCaret(editor);if(!caret)return false;
+ const block=caret.element?.closest("p,div");
+ if(!block||block.parentElement!==editor||!block.firstChild||block.firstChild.nodeType!==Node.TEXT_NODE)return false;
+ const raw=block.textContent;
+ const match=raw.match(/^```([\w+#-]*)$/);
+ if(!match||caret.offset!==caret.node.nodeValue.length||caret.node!==block.firstChild)return false;
+ event.preventDefault();
+ const pre=document.createElement("pre");if(match[1])pre.dataset.language=match[1];
+ const code=document.createElement("code");if(match[1])code.className=`language-${codeLangAlias(match[1])}`;
+ code.append(document.createTextNode(""));pre.append(code);block.replaceWith(pre);
+ const paragraph=document.createElement("p");paragraph.append(document.createElement("br"));pre.after(paragraph);
+ attachCodeCopyButtons(editor);
+ const range=document.createRange();range.setStart(code,0);range.collapse(true);caret.selection.removeAllRanges();caret.selection.addRange(range);
+ return true;
+}
+function closeFencedCodeOnEnter(editor,event){
+ const caret=currentCaret(editor);if(!caret)return false;
+ const pre=caret.element?.closest("pre");const code=pre?.querySelector("code");
+ if(!pre||!code||!code.contains(caret.node)||caret.node.nodeType!==Node.TEXT_NODE)return false;
+ const value=caret.node.nodeValue,offset=caret.offset;
+ const beforeRange=document.createRange();beforeRange.selectNodeContents(code);
+ try{beforeRange.setEnd(caret.node,offset);}catch(error){return false;}
+ const afterRange=document.createRange();afterRange.selectNodeContents(code);
+ try{afterRange.setStart(caret.node,offset);}catch(error){return false;}
+ const before=beforeRange.toString(),after=afterRange.toString();
+ const currentLine=before.slice(before.lastIndexOf("\n")+1);
+ if(currentLine!=="```"||after.split("\n",1)[0].trim()!=="")return false;
+ if(offset<3||value.slice(offset-3,offset)!=="```")return false;
+ event.preventDefault();caret.node.deleteData(offset-3,3);
+ const paragraph=document.createElement("p");paragraph.append(document.createElement("br"));pre.after(paragraph);
+ const range=document.createRange();range.setStart(paragraph,0);range.collapse(true);caret.selection.removeAllRanges();caret.selection.addRange(range);
+ return true;
+}
+function markdownToHtml(md){
+ let text=md.replace(/\r\n?/g,"\n");
+ const code=[];
+ text=text.replace(/```([\w+#-]*)[ \t]*\n([\s\S]*?)```/g,(_,lang,c)=>{const id=code.push(renderCodeBlock(c,lang))-1;return `\n@@CODE${id}@@\n`});
+ const lines=text.split("\n");
+ const out=[];let paragraph=[];
+ const flushParagraph=()=>{
+  if(!paragraph.length)return;
+  let blockId="";
+  const last=paragraph[paragraph.length-1].match(/\s+\^([\w-]+)\s*$/u);
+  if(last){blockId=last[1];paragraph[paragraph.length-1]=paragraph[paragraph.length-1].slice(0,last.index).trimEnd();}
+  const attr=blockId?` id="${safe(blockId)}" data-block-id="${safe(blockId)}"`:"";
+  out.push(`<p${attr}>${paragraph.map(inlineMd).join("<br>")}</p>`);paragraph=[];
+ };
+ const isSpecial=line=>/^\s*$/.test(line)||/^@@CODE\d+@@$/.test(line)||/^#{1,6}\s/.test(line)||/^>\s?/.test(line)||/^\s*(?:[-*+]\s+|\d+[.)]\s+)/.test(line)||/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line);
+ for(let i=0;i<lines.length;){
+  const line=lines[i];
+  if(/^\s*$/.test(line)){flushParagraph();i++;continue;}
+  const codeMatch=line.match(/^@@CODE(\d+)@@$/);
+  if(codeMatch){flushParagraph();out.push(code[+codeMatch[1]]||"");i++;continue;}
+  const heading=line.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
+  if(heading){flushParagraph();const level=heading[1].length;out.push(`<h${level}>${inlineMd(heading[2])}</h${level}>`);i++;continue;}
+  if(/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)){flushParagraph();out.push("<hr>");i++;continue;}
+  if(/^>\s?/.test(line)){flushParagraph();const quote=[];while(i<lines.length&&/^>\s?/.test(lines[i])){quote.push(lines[i].replace(/^>\s?/,""));i++;}out.push(`<blockquote>${quote.map(x=>`<p>${inlineMd(x)}</p>`).join("")}</blockquote>`);continue;}
+  if(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/.test(line)){
+   flushParagraph();
+   const markerAt=sourceLine=>{
+    const m=sourceLine.match(/^([ \t]*)([-*+]|\d+[.)])\s+(.*)$/);
+    return m?{indent:m[1].replace(/\t/g,"    ").length,marker:m[2],text:m[3]}:null;
+   };
+   let cursor=i;
+   const first=markerAt(lines[cursor]);
+   const parseListLevel=(indent,ordered)=>{
+    const items=[];
+    while(cursor<lines.length){
+     const current=markerAt(lines[cursor]);
+     if(!current||current.indent<indent)break;
+     if(current.indent>indent){
+      if(!items.length){cursor++;continue;}
+      items[items.length-1].nested.push(parseListLevel(current.indent, /^\d/.test(current.marker)));
+      continue;
+     }
+     if(/^\d/.test(current.marker)!==ordered)break;
+     items.push({text:current.text,nested:[]});
+     cursor++;
+    }
+    const tag=ordered?"ol":"ul";
+    const rendered=items.map(item=>{
+     const task=item.text.match(/^\[([ xX])\]\s*(.*)$/);
+     let content;
+     if(task){
+      const checked=task[1].toLowerCase()==="x";
+      content=`<input type="checkbox" class="task-checkbox" contenteditable="false" aria-label="${checked?"Отметить как невыполненное":"Отметить как выполненное"}" ${checked?"checked":""}>${task[2]?inlineMd(task[2]):""}`;
+     }else content=inlineMd(item.text);
+     return `<li${task?' class="task-list-item"':""}>${content}${item.nested.join("")}</li>`;
+    }).join("");
+    return `<${tag}>${rendered}</${tag}>`;
+   };
+   out.push(parseListLevel(first.indent,/^\d/.test(first.marker)));
+   i=cursor;
+   continue;
+  }
+  paragraph.push(line);i++;
+ }
+ flushParagraph();
+ return out.join("").replace(/@@CODE(\d+)@@/g,(_,i)=>code[+i]||"");
+}
+function inlineMd(s){
+ let x=safe(s);
+ x=x.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/~~(.+?)~~/g,"<del>$1</del>");
+ x=x.replace(/!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,path,width)=>{
+  const cleanPath=String(path||"").trim(),dimension=width&&/^\d+$/.test(width)?` width="${safe(width)}"`:"";
+  if(isVideoDocument(cleanPath))return `<video controls playsinline preload="metadata" data-media-path="${safe(cleanPath)}" data-obsidian-embed="true"${dimension} src=""></video>`;
+  return `<img alt="" data-image-path="${safe(cleanPath)}" data-obsidian-embed="true"${dimension} src="" loading="lazy">`;
+ });
+ x=x.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(_,alt,path)=>`<img alt="${safe(alt)}" data-image-path="${safe(path)}" src="" loading="lazy">`);
+ x=x.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'<a class="wiki-link" contenteditable="false" data-wikilink="$1" href="#">$2</a>').replace(/\[\[([^\]]+)\]\]/g,'<a class="wiki-link" contenteditable="false" data-wikilink="$1" href="#">$1</a>');
+ x=x.replace(/\[([^\]]+)\]\((<[^>]+>|[^)\s]+)(?:\s+["'][^"']*["'])?\)/g,(_,label,destination)=>{
+  const target=destination.startsWith("&lt;")&&destination.endsWith("&gt;")?destination.slice(4,-4):destination;
+  const external=normalizeExternalUrl(target);
+  if(external)return `<a class="external-link" contenteditable="false" data-external-link="${external}" href="#">${label}</a>`;
+  if(/^[a-z][a-z0-9+.-]*:/i.test(target))return label;
+  return `<a class="file-link" contenteditable="false" data-filelink="${target}" href="#">${label}</a>`;
+ });
+ x=x.replace(/(^|\s)(#[\p{L}\p{N}_/-]+)/gu,'$1<span class="tag">$2</span>');
+ return x;
+}
+function htmlToMarkdown(root){
+ const inline=node=>{
+  if(node.nodeType===3)return node.nodeValue.replace(/\u00a0/g," ");
+  if(node.nodeType!==1)return "";
+  const tag=node.tagName.toLowerCase();const c=[...node.childNodes].map(inline).join("");
+  if(tag==="input"&&node.classList.contains("task-checkbox"))return `[${node.checked?"x":" "}] `;
+  if(tag==="strong"||tag==="b")return `**${c}**`;if(tag==="em"||tag==="i")return `*${c}*`;if(tag==="del"||tag==="s")return `~~${c}~~`;
+  if(tag==="code")return "`"+c+"`";if(tag==="a"){if(node.dataset.wikilink!==undefined){const target=node.dataset.wikilink;return c&&c!==target.split("|")[0]?`[[${target}|${c}]]`:`[[${target}]]`;}if(node.dataset.filelink!==undefined)return `[${c}](${node.dataset.filelink})`;if(node.dataset.externalLink!==undefined)return `[${c}](${node.dataset.externalLink})`;return `[${c}](${node.getAttribute("href")||""})`}
+  if(tag==="br")return "\n";
+  if(tag==="video")return `![[${node.dataset.mediaPath||""}]]`;
+  if(tag==="img")return node.dataset.obsidianEmbed==="true"?`![[${node.dataset.imagePath||""}]]`:`![${node.alt||""}](${node.dataset.imagePath||node.getAttribute("src")||""})`;
+  if(tag==="span"&&node.classList.contains("tag"))return c;
+  return c;
+ };
+ const serializeList=(list,depth=0)=>{
+  const tag=list.tagName.toLowerCase(),indent="  ".repeat(depth);
+  return [...list.children].filter(item=>item.tagName.toLowerCase()==="li").map((item,index)=>{
+   const marker=tag==="ol"?`${index+1}.`:"-";
+   const nested=[...item.children].filter(child=>["ul","ol"].includes(child.tagName.toLowerCase()));
+   const content=[...item.childNodes]
+    .filter(child=>!(child.nodeType===1&&["ul","ol"].includes(child.tagName.toLowerCase())))
+    .map(inline).join("").trimEnd();
+   return `${indent}${marker} ${content}${nested.map(child=>"\n"+serializeList(child,depth+1)).join("")}`;
+  }).join("\n");
+ };
+ const block=node=>{
+  if(node.nodeType===3)return node.nodeValue.trim();
+  if(node.nodeType!==1)return "";
+  const tag=node.tagName.toLowerCase();const c=[...node.childNodes].map(inline).join("");
+  // Images and videos can be direct children of the contenteditable root
+  // (for example, when inserted into an otherwise empty note). Preserve them.
+  if(tag==="img"||tag==="video")return inline(node);
+  if(/^h[1-6]$/.test(tag))return "#".repeat(Number(tag[1]))+" "+c;
+  if(tag==="p")return c+(node.dataset.blockId?` ^${node.dataset.blockId}`:"");
+  if(tag==="blockquote")return [...node.children].map(x=>"> "+inline(x)).join("\n");
+  if(tag==="pre"){const lang=node.dataset.language||"";const codeText=node.querySelector("code")?.textContent??node.innerText;return "```"+lang+"\n"+codeText.replace(/\n$/,"")+"\n```";}
+  if(tag==="ul"||tag==="ol")return serializeList(node);
+  if(tag==="hr")return "---";
+  if(tag==="div")return [...node.childNodes].map(block).join("\n");
+  return c;
+ };
+ return [...root.childNodes].map(block).filter(x=>x.trim()).join("\n\n").replace(/\n{3,}/g,"\n\n")+"\n";
+}
+function normalizeExternalUrl(value){
+ const raw=String(value??"").trim();
+ if(!raw||raw.length>4096||/[\u0000-\u0020\u007f\\]/.test(raw))return null;
+ const candidate=raw.startsWith("//")?"https:"+raw:raw;
+ if(/^https?:\/\//i.test(candidate)){
+  try{const parsed=new URL(candidate);if((parsed.protocol!=="http:"&&parsed.protocol!=="https:")||!parsed.hostname||parsed.username||parsed.password)return null;return parsed.href;}catch(error){return null;}
+ }
+ // Deliberately accept only a simple email address; reject URI headers and
+ // quoted/display-name forms so attribute and external-app handling stay narrow.
+ if(/^mailto:/i.test(raw))return /^mailto:[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,63}$/i.test(raw)?raw:null;
+ if(/^tel:/i.test(raw))return /^tel:\+?[0-9().-]{3,32}$/i.test(raw)?raw:null;
+ return null;
+}
+function isExternalUrl(value){return normalizeExternalUrl(value)!==null;}
+function openExternalUrl(value){
+ const normalized=normalizeExternalUrl(value);
+ if(!normalized){status("Ссылка заблокирована: неподдерживаемый или небезопасный протокол.",true);return;}
+ if(/^(?:mailto:|tel:)/i.test(normalized)&&!confirm(`Открыть внешнее приложение для ссылки ${normalized.split(":")[0]}?`))return;
+ window.open(normalized,"_blank","noopener,noreferrer");
+}
+function slugifyHeading(value){
+ return String(value||"").toLowerCase().trim()
+  .replace(/[^\p{L}\p{N} _-]/gu,"").replace(/\s+/g,"-");
+}
+function normalizeVaultPath(path){
+ const parts=[];
+ for(const rawPart of String(path||"").replace(/\\/g,"/").split("/")){
+  if(!rawPart||rawPart===".")continue;
+  if(rawPart===".."){if(!parts.length)return null;parts.pop();continue;}
+  parts.push(rawPart);
+ }
+ return parts.join("/");
+}
+function splitLinkTarget(raw,kind="markdown"){
+ let target=String(raw||"").trim();
+ if(kind==="wiki")target=target.split("|")[0].trim();
+ const external=normalizeExternalUrl(target);if(external)return {external};
+ let fragment="";
+ const hash=target.indexOf("#");
+ if(hash>=0){fragment=target.slice(hash+1);target=target.slice(0,hash);}
+ else if(kind==="wiki"){
+  const block=target.match(/^(.*)\^([\w-]+)$/u);
+  if(block){target=block[1];fragment="^"+block[2];}
+ }
+ try{target=decodeURIComponent(target)}catch(e){}
+ try{fragment=decodeURIComponent(fragment)}catch(e){}
+ return {path:target,fragment};
+}
+function resolveInternalTarget(raw,sourcePath=S.active,kind="markdown"){
+ const parsed=splitLinkTarget(raw,kind);
+ if(parsed.external)return {external:parsed.external};
+ let rawPath=parsed.path;
+ if(!rawPath){
+  if(!sourcePath)return null;
+  const current=S.files.find(f=>f.kind==="file"&&f.path===sourcePath);
+  return current?{entry:current,path:current.path,fragment:parsed.fragment}:null;
+ }
+ const sourceDir=sourcePath&&sourcePath.includes("/")?sourcePath.slice(0,sourcePath.lastIndexOf("/")):"";
+ const rootAbsolute=rawPath.startsWith("/");
+ const dotRelative=/^(?:\.\/|\.\.\/)/.test(rawPath);
+ const hasExtension=/\.[^/]+$/.test(rawPath);
+ const withExtension=hasExtension?rawPath:rawPath+".md";
+ const candidates=[];
+ const addCandidate=path=>{const normalized=normalizeVaultPath(path);if(normalized&&!candidates.includes(normalized))candidates.push(normalized)};
+ if(rootAbsolute)addCandidate(withExtension);
+ else if(kind==="wiki"){
+  if(dotRelative)addCandidate((sourceDir?sourceDir+"/":"")+withExtension);
+  else if(rawPath.includes("/"))addCandidate(withExtension);
+  else if(sourceDir)addCandidate(sourceDir+"/"+withExtension);
+  else addCandidate(withExtension);
+ }else{
+  if(dotRelative)addCandidate((sourceDir?sourceDir+"/":"")+withExtension);
+  else if(!rawPath.includes("/")){if(sourceDir)addCandidate(sourceDir+"/"+withExtension);addCandidate(withExtension);}
+  else {if(sourceDir)addCandidate(sourceDir+"/"+withExtension);addCandidate(withExtension);}
+ }
+ const indexes=getFileIndexes();
+ for(const candidate of candidates){
+  const entry=indexes.byPath.get(candidate.toLowerCase());
+  if(entry)return {entry,path:entry.path,fragment:parsed.fragment};
+ }
+ // Obsidian-style basename fallback is safe only when the name is unambiguous.
+ const basename=withExtension.split("/").at(-1).toLowerCase();
+ const matches=indexes.byName.get(basename)||[];
+ if(matches.length===1)return {entry:matches[0],path:matches[0].path,fragment:parsed.fragment};
+ return null;
+}
+function findFragmentElement(fragment){
+ if(!S.editor||!fragment)return null;
+ const value=String(fragment).replace(/^#/,"");
+ if(value.startsWith("^")){
+  const id=value.slice(1);
+  return S.editor.querySelector(`[data-block-id="${CSS.escape(id)}"],#${CSS.escape(id)}`);
+ }
+ const decoded=value.toLowerCase();
+ const exact=S.editor.querySelector(`#${CSS.escape(value)}`);
+ if(exact)return exact;
+ const slug=slugifyHeading(decoded);
+ return [...S.editor.querySelectorAll("h1,h2,h3,h4,h5,h6")].find(el=>
+  slugifyHeading(el.textContent)===slug||el.textContent.trim().toLowerCase()===decoded
+ )||null;
+}
+function scrollToFragment(fragment){
+ if(!fragment)return;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const el=findFragmentElement(fragment);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  else status(`Раздел или блок «${fragment}» не найден.`,true);
+ }));
+}
+async function navigateTarget(raw,sourcePath=S.active,kind="markdown"){
+ const parsed=splitLinkTarget(raw,kind);
+ if(parsed.external){
+  openExternalUrl(parsed.external);
+  return;
+ }
+ const found=resolveInternalTarget(raw,sourcePath,kind);
+ if(!found){
+  if(kind==="wiki"&&parsed.path){
+   const targetName=parsed.path.replace(/\.md$/i,"");
+   const sourceDir=sourcePath&&sourcePath.includes("/")?sourcePath.slice(0,sourcePath.lastIndexOf("/")):"";
+   const createCandidate=/^(?:\.\/|\.\.\/)/.test(targetName)?(sourceDir?sourceDir+"/":"")+targetName:targetName;
+   const cleanPath=normalizeVaultPath(createCandidate);
+   const baseName=(cleanPath||"").split("/").at(-1);
+   const duplicates=baseName?(getFileIndexes().byName.get((baseName+".md").toLowerCase())||[]):[];
+   if(duplicates.length>1){status(`Найдено несколько заметок с именем «${baseName}». Укажи путь, например [[папка/${baseName}]].`,true);return;}
+   if(cleanPath&&duplicates.length===0&&confirm(`Заметка «${cleanPath}» не найдена. Создать её?`)){
+    try{
+     const path=cleanPath+".md";const parts=path.split("/");
+     const dir=await dirAt(parts.slice(0,-1).join("/"));
+     const handle=await createNewFile(dir,parts.at(-1),`# ${baseName}\n\n`);
+     await refresh();await openFile(path);scrollToFragment(parsed.fragment);return;
+    }catch(error){status(error.message||String(error),true);return;}
+   }
+  }
+  status(`Ссылка «${String(raw)}» не найдена. Проверь путь и регистр букв.`,true);
+  return;
+ }
+ if(found.path!==S.active){await openFile(found.path);if(S.active!==found.path)return;}
+ scrollToFragment(found.fragment);
+}
+function handleLinkClick(event,root,origin="editor"){
+ const target=event.target instanceof Element?event.target.closest("a[data-wikilink],a[data-filelink],a[data-external-link]"):null;
+ if(!target||!root.contains(target))return;
+ if(origin==="editor"&&Date.now()-S.lastTouchLinkAt<650&&event.type==="click"){
+  event.preventDefault();event.stopPropagation();return;
+ }
+ event.preventDefault();event.stopPropagation();
+ if(origin==="editor")readActiveFromEditor();
+ if(target.dataset.wikilink!==undefined)void navigateTarget(target.dataset.wikilink,S.active,"wiki");
+ else if(target.dataset.filelink!==undefined)void navigateTarget(target.dataset.filelink,S.active,"markdown");
+ else if(target.dataset.externalLink!==undefined)openExternalUrl(target.dataset.externalLink);
+}
+function decorateWikiLinks(root){
+ root.querySelectorAll("a[data-wikilink]").forEach(a=>a.classList.toggle("missing",!resolveInternalTarget(a.dataset.wikilink,S.active,"wiki")));
+ root.querySelectorAll("a[data-filelink]").forEach(a=>a.classList.toggle("missing",!resolveInternalTarget(a.dataset.filelink,S.active,"markdown")));
+}
+async function getOutgoingLinks(sourcePath){
+ let body="";
+ if(sourcePath===S.active){readActiveFromEditor();body=S.body;}
+ else{
+  const tab=S.openTabs.find(item=>item.path===sourcePath);
+  if(tab)body=tab.body||"";
+  else{const file=await (await fileAt(sourcePath)).getFile();body=await file.text();}
+ }
+ const found=new Map();
+ for(const ref of collectLinksFromText(body)){
+  const resolved=resolveInternalTarget(ref.target,sourcePath,ref.kind),parsed=splitLinkTarget(ref.target,ref.kind);
+  const targetPath=resolved?.path||parsed.path||ref.target,key=String(targetPath).toLowerCase();
+  if(!found.has(key))found.set(key,{path:targetPath,context:ref.context||"Ссылка в заметке",resolved:!!(resolved?.path||resolved?.external),external:resolved?.external||"",kind:ref.kind});
+ }
+ return [...found.values()];
+}
+function appendOutgoingLinks(area){
+ if(!S.active||isMediaDocument(S.active))return;
+ const path=S.active,details=document.createElement("details");details.className="backlinks";
+ const summary=document.createElement("summary");summary.textContent="Исходящие ссылки";
+ const list=document.createElement("div");list.className="backlink-list";list.textContent="Открой раздел, чтобы посмотреть ссылки из этой заметки.";
+ details.append(summary,list);
+ details.addEventListener("toggle",async()=>{
+  if(!details.open)return;
+  list.textContent="Ищу исходящие ссылки…";
+  try{
+   const targets=await getOutgoingLinks(path);if(S.active!==path)return;
+   list.replaceChildren();summary.textContent=`Исходящие ссылки (${targets.length})`;
+   if(!targets.length){list.textContent="В этой заметке нет исходящих ссылок.";return;}
+   for(const target of targets.sort((a,b)=>a.path.localeCompare(b.path,"ru"))){
+    const row=document.createElement("div");row.className="backlink-item";
+    const a=document.createElement("a");a.href="#";
+    if(target.external)a.dataset.externalLink=target.external;
+    else if(target.resolved)a.dataset.wikilink="/"+target.path;
+    else if(target.kind==="markdown")a.dataset.filelink=target.path;
+    else a.dataset.wikilink=target.path;
+    a.textContent=target.path;if(target.resolved===false)a.classList.add("missing");
+    const small=document.createElement("small");small.textContent=target.context||"Ссылка в заметке";
+    row.append(a,small);list.append(row);
+   }
+  }catch(error){list.textContent=`Не удалось построить список: ${error.message||error}`;}
+ });
+ details.addEventListener("click",event=>handleLinkClick(event,details,"outgoing-links"));area.append(details);
+}
+function appendBacklinks(area){
+ if(!S.active)return;
+ const path=S.active,details=document.createElement("details");details.className="backlinks";
+ const summary=document.createElement("summary");summary.textContent="Обратные ссылки";
+ const list=document.createElement("div");list.className="backlink-list";list.textContent="Открой раздел, чтобы найти заметки, которые ссылаются на эту.";
+ details.append(summary,list);
+ details.addEventListener("toggle",async()=>{
+  if(!details.open)return;
+  list.textContent="Ищу обратные ссылки…";
+  try{
+   const sources=await getBacklinks(path);if(S.active!==path)return;
+   list.replaceChildren();summary.textContent=`Обратные ссылки (${sources.length})`;
+   if(!sources.length){list.textContent="На эту заметку пока никто не ссылается.";return;}
+   for(const source of sources.sort((a,b)=>a.path.localeCompare(b.path,"ru"))){
+    const row=document.createElement("div");row.className="backlink-item";
+    const a=document.createElement("a");a.href="#";a.dataset.wikilink="/"+source.path;a.textContent=source.path;
+    const small=document.createElement("small");small.textContent=source.context||"Ссылка в заметке";
+    row.append(a,small);list.append(row);
+   }
+  }catch(error){list.textContent=`Не удалось построить список: ${error.message||error}`;}
+ });
+ details.addEventListener("click",event=>handleLinkClick(event,details,"backlinks"));area.append(details);
+}
+const INDEX_DB_NAME="light-obsidian-local-index";
+const INDEX_DB_VERSION=5;
+function idbRequest(request){return new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error("Ошибка IndexedDB"));});}
+function idbTransactionDone(tx){return new Promise((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error("Транзакция индекса не выполнена"));tx.onabort=()=>reject(tx.error||new Error("Транзакция индекса прервана"));});}
+function openIndexDatabase(){
+ if(S.indexDb)return Promise.resolve(S.indexDb);
+ if(S.indexDbPromise)return S.indexDbPromise;
+ S.indexDbPromise=new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("IndexedDB недоступна"));return;}
+  const request=indexedDB.open(INDEX_DB_NAME,INDEX_DB_VERSION);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   // Old experimental terms/tags stores had an incompatible schema.
+   if(db.objectStoreNames.contains("terms"))db.deleteObjectStore("terms");
+   if(db.objectStoreNames.contains("tags"))db.deleteObjectStore("tags");
+   const terms=db.createObjectStore("terms",{keyPath:["vaultId","token"]});
+   terms.createIndex("byVault","vaultId",{unique:false});
+   if(!db.objectStoreNames.contains("vaults"))db.createObjectStore("vaults",{keyPath:"id"});
+   if(!db.objectStoreNames.contains("notes")){
+    const store=db.createObjectStore("notes",{keyPath:["vaultId","path"]});store.createIndex("byVault","vaultId",{unique:false});
+   }
+   if(!db.objectStoreNames.contains("links")){
+    const store=db.createObjectStore("links",{keyPath:["vaultId","targetPath","sourcePath"]});store.createIndex("byVaultTarget",["vaultId","targetPath"],{unique:false});store.createIndex("byVaultSource",["vaultId","sourcePath"],{unique:false});
+   }
+  };
+  request.onsuccess=()=>{S.indexDb=request.result;S.indexDb.onversionchange=()=>{S.indexDb.close();S.indexDb=null;};resolve(S.indexDb);};
+  request.onerror=()=>reject(request.error||new Error("Не удалось открыть IndexedDB"));
+  request.onblocked=()=>reject(new Error("Хранилище индекса занято другой вкладкой. Закрой другие окна Light Obsidian."));
+ }).finally(()=>{S.indexDbPromise=null;});
+ return S.indexDbPromise;
+}
+async function resolveVaultId(db){
+ if(S.vaultId)return S.vaultId;
+ let records=[];
+ try{records=await idbRequest(db.transaction("vaults","readonly").objectStore("vaults").getAll());}catch(e){}
+ if(typeof S.root.isSameEntry==="function"){
+  for(const record of records){
+   if(!record.handle||typeof record.handle.isSameEntry!=="function")continue;
+   try{if(await S.root.isSameEntry(record.handle)){S.vaultId=record.id;return S.vaultId;}}catch(e){}
+  }
+ }
+ const id=(crypto?.randomUUID?.()||("vault-"+Date.now()+"-"+Math.random().toString(36).slice(2)));
+ S.vaultId=id;
+ // The handle is stored only to compare identity with isSameEntry() on a later
+ // user-selected folder. File access is never performed through this stored handle;
+ // the browser still controls and may revoke the selected handle's permission.
+ try{const tx=db.transaction("vaults","readwrite");tx.objectStore("vaults").put({id,name:S.root.name,handle:S.root,createdAt:Date.now()});await idbTransactionDone(tx);}catch(e){status("Индекс будет доступен только в этой сессии: браузер не сохранил идентификатор хранилища.",true);}
+ return id;
+}
+function toPublicMeta(meta){const {searchText,tokenList,...view}=meta;return view;}
+function parseStoredTokenList(value){return Array.isArray(value)?value:(typeof value==="string"&&value?value.split("\n"):[]);}
+function readExistingNoteMetadata(db,vaultId){
+ return new Promise((resolve,reject)=>{
+  const map=new Map();let tx;
+  try{tx=db.transaction("notes","readonly");}catch(error){reject(error);return;}
+  const request=tx.objectStore("notes").index("byVault").openCursor(IDBKeyRange.only(vaultId));
+  request.onsuccess=()=>{
+   const cursor=request.result;
+   if(!cursor){resolve(map);return;}
+   const value=cursor.value;
+   map.set(value.path,{path:value.path,size:value.size,lastModified:value.lastModified,hasTokens:typeof value.tokenList==="string",title:value.title,tags:value.tags||[],preview:value.preview||""});
+   cursor.continue();
+  };
+  request.onerror=()=>reject(request.error||new Error("Не удалось прочитать метаданные индекса"));
+  tx.onerror=()=>reject(tx.error||new Error("Ошибка чтения метаданных"));
+ });
+}
+function tokenizeSearchText(value){
+ const matches=String(value||"").toLocaleLowerCase().match(/[\p{L}\p{N}_-]{2,}/gu)||[];
+ return [...new Set(matches)].slice(0,5000);
+}
+function cleanPreview(value){
+ return String(value||"").replace(/```[\s\S]*?```/g," ").replace(/!?(?:\[\[|\]\])/g," ").replace(/!?\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/^\s{0,3}#{1,6}\s*/gm,"").replace(/[>*_`~]/g,"").replace(/\s+/g," ").trim().slice(0,220);
+}
+function buildIndexRecord(entry,raw,file){
+ const isMarkdown=/\.md$/i.test(entry.path);
+ const parts=isMarkdown?splitFrontmatter(raw):{front:"",body:raw};const attrs=parseYamlLite(parts.front);
+ const heading=parts.body.match(/^\s{0,3}#\s+(.+)$/m);
+ const title=String(attrs.title||heading?.[1]||entry.name.replace(/\.[^.]+$/,""));
+ const tags=isMarkdown?[...new Set(extractTags(parts.body,parts.front).map(t=>String(t).replace(/^#/ ,"").trim()).filter(Boolean))]:[];
+ const searchSource=[entry.path,title,parts.front,parts.body,tags.join(" ")].join("\n").toLocaleLowerCase();
+ const searchTokens=tokenizeSearchText(searchSource);
+ const tagTokens=tags.flatMap(tag=>tokenizeSearchText(tag).map(token=>"tag|"+token));
+ const tokenList=[...new Set([...searchTokens,...tagTokens])].join("\n");
+ const links=[];
+ if(isMarkdown)for(const ref of collectLinksFromText(raw)){
+  const target=resolveInternalTarget(ref.target,entry.path,ref.kind);
+  if(target&&!links.some(x=>x.targetPath===target.path))links.push({targetPath:target.path,context:ref.context||""});
+ }
+ return {meta:{path:entry.path,size:file.size,lastModified:file.lastModified,title,tags,preview:cleanPreview(parts.body),tokenList},links};
+}
+function scheduleDeleteThenInsert(tx,storeName,indexName,key,rows){
+ const store=tx.objectStore(storeName);const request=store.index(indexName).openCursor(IDBKeyRange.only(key));
+ request.onsuccess=()=>{const cursor=request.result;if(cursor){cursor.delete();cursor.continue();}else for(const row of rows)store.put(row);};
+}
+async function persistIndexBatch(records,deletedPaths=[]){
+ if(!S.indexDb||!S.vaultId)return;
+ if(!records.length&&!deletedPaths.length)return;
+ const tx=S.indexDb.transaction(["notes","links","terms"],"readwrite");
+ const done=idbTransactionDone(tx);
+ const notes=tx.objectStore("notes"),terms=tx.objectStore("terms");
+ const deltas=new Map();
+ const addDelta=(token,path,add)=>{
+  if(!token)return;
+  let delta=deltas.get(token);
+  if(!delta){delta={add:new Set(),remove:new Set()};deltas.set(token,delta);}
+  (add?delta.add:delta.remove).add(path);
+ };
+ const finishNoteChange=(path,oldTokens,newTokens)=>{
+  const oldSet=new Set(parseStoredTokenList(oldTokens)),newSet=new Set(parseStoredTokenList(newTokens));
+  for(const token of oldSet)if(!newSet.has(token))addDelta(token,path,false);
+  for(const token of newSet)if(!oldSet.has(token))addDelta(token,path,true);
+ };
+ const pending=records.length+deletedPaths.length;
+ let completed=0;
+ const applyTermDeltas=()=>{
+  for(const [token,delta] of deltas){
+   const request=terms.get([S.vaultId,token]);
+   request.onsuccess=()=>{
+    const paths=new Set(request.result?.paths||[]);
+    for(const path of delta.remove)paths.delete(path);
+    for(const path of delta.add)paths.add(path);
+    if(paths.size)terms.put({vaultId:S.vaultId,token,paths:[...paths]});
+    else terms.delete([S.vaultId,token]);
+   };
+  }
+ };
+ const noteReady=()=>{completed++;if(completed===pending)applyTermDeltas();};
+ for(const record of records){
+  const path=record.meta.path;
+  const request=notes.get([S.vaultId,path]);
+  request.onsuccess=()=>{
+   finishNoteChange(path,request.result?.tokenList||"",record.meta.tokenList||"");
+   const stored={...record.meta,vaultId:S.vaultId};delete stored.searchText;
+   notes.put(stored);
+   scheduleDeleteThenInsert(tx,"links","byVaultSource",[S.vaultId,path],record.links.map(link=>({vaultId:S.vaultId,targetPath:link.targetPath,sourcePath:path,context:link.context})));
+   noteReady();
+  };
+ }
+ for(const path of deletedPaths){
+  const request=notes.get([S.vaultId,path]);
+  request.onsuccess=()=>{
+   finishNoteChange(path,request.result?.tokenList||"","");
+   notes.delete([S.vaultId,path]);
+   scheduleDeleteThenInsert(tx,"links","byVaultSource",[S.vaultId,path],[]);
+   noteReady();
+  };
+ }
+ await done;S.backlinkCache.clear();
+}
+function memoryRemovePath(path){
+ const old=S.memoryByPath.get(path);if(!old)return;
+ for(const target of old.links){const set=S.memoryLinks.get(target);if(set){set.delete(path);if(!set.size)S.memoryLinks.delete(target);}}
+ for(const token of old.tokens||[]){const set=S.memoryTerms.get(token);if(set){set.delete(path);if(!set.size)S.memoryTerms.delete(token);}}
+ S.memoryByPath.delete(path);S.noteMeta.delete(path);S.memoryTermsSorted=null;
+}
+function memoryAddRecord(record){
+ const path=record.meta.path;memoryRemovePath(path);
+ const links=record.links.map(link=>link.targetPath),tokens=parseStoredTokenList(record.meta.tokenList);
+ for(const target of links){if(!S.memoryLinks.has(target))S.memoryLinks.set(target,new Set());S.memoryLinks.get(target).add(path);}
+ for(const token of tokens){if(!S.memoryTerms.has(token))S.memoryTerms.set(token,new Set());S.memoryTerms.get(token).add(path);}
+ S.memoryByPath.set(path,{links,tokens});S.noteMeta.set(path,toPublicMeta(record.meta));S.memoryTermsSorted=null;
+}
+function memoryPrefixMatches(prefix){
+ if(!S.memoryTermsSorted)S.memoryTermsSorted=[...S.memoryTerms.keys()].sort();
+ const keys=S.memoryTermsSorted;let low=0,high=keys.length;
+ while(low<high){const mid=(low+high)>>1;if(keys[mid]<prefix)low=mid+1;else high=mid;}
+ const paths=new Set();
+ for(let i=low;i<keys.length&&keys[i].startsWith(prefix);i++)for(const path of S.memoryTerms.get(keys[i])||[])paths.add(path);
+ return paths;
+}
+async function mapLimit(items,limit,mapper){
+ const results=new Array(items.length);let next=0;
+ const workers=Array.from({length:Math.min(limit,items.length)},async()=>{
+  while(true){const index=next++;if(index>=items.length)return;results[index]=await mapper(items[index],index);}
+ });
+ await Promise.all(workers);return results;
+}
+async function performIndexSync(){
+ if(!S.root)return;
+ let db=null,oldMap=new Map(),fallbackRebuild=false;
+ if(S.settings.useIndexedDB){
+  try{
+   db=await openIndexDatabase();await resolveVaultId(db);S.indexError="";
+   oldMap=await readExistingNoteMetadata(db,S.vaultId);
+  }catch(error){
+   S.indexDb=null;db=null;S.indexError=error.message||String(error);S.vaultId=null;
+   S.memoryLinks.clear();S.memoryByPath.clear();S.memoryTerms.clear();S.memoryTermsSorted=null;S.noteMeta.clear();
+   status("Постоянный индекс недоступен. Использую индекс в памяти.",true);
+  }
+ }else{
+  // В режиме без IndexedDB ни один вызов API базы данных не выполняется.
+  S.indexDb=null;S.vaultId=null;S.indexError="";
+  S.memoryLinks.clear();S.memoryByPath.clear();S.memoryTerms.clear();S.memoryTermsSorted=null;S.noteMeta.clear();
+ }
+ const entries=S.fileItems.filter(entry=>!isMediaDocument(entry.path));const currentPaths=new Set(entries.map(entry=>entry.path));
+ if(!db)oldMap.clear();
+ let processed=0,changedTotal=0,readErrors=0;const batchSize=96;
+ for(let offset=0;offset<entries.length;offset+=batchSize){
+  const batch=entries.slice(offset,offset+batchSize);
+  const results=await mapLimit(batch,8,async entry=>{
+   try{
+    const handle=await fileAt(entry.path);const file=await handle.getFile();const cached=oldMap.get(entry.path);
+    if(cached&&cached.hasTokens&&cached.size===file.size&&cached.lastModified===file.lastModified)return {cached};
+    const raw=await file.text();return {record:buildIndexRecord(entry,raw,file)};
+   }catch(error){return {error,cached};}
+  });
+  const updates=[];
+  for(const result of results){
+   if(result.cached){S.noteMeta.set(result.cached.path,{path:result.cached.path,size:result.cached.size,lastModified:result.cached.lastModified,title:result.cached.title,tags:result.cached.tags||[],preview:result.cached.preview||""});}
+   else if(result.record){updates.push(result.record);if(!db)memoryAddRecord(result.record);else S.noteMeta.set(result.record.meta.path,toPublicMeta(result.record.meta));}
+   else if(result.error){readErrors++;if(result.cached)S.noteMeta.set(result.cached.path,{path:result.cached.path,size:result.cached.size,lastModified:result.cached.lastModified,title:result.cached.title,tags:result.cached.tags||[],preview:result.cached.preview||""});}
+  }
+  if(db&&updates.length){
+   try{await persistIndexBatch(updates);}
+   catch(error){
+    S.indexDb=null;db=null;fallbackRebuild=true;S.indexError=error.message||String(error);
+    status("Не удалось записать постоянный индекс. Перестраиваю индекс в памяти…",true);
+    break;
+   }
+  }
+  processed+=batch.length;changedTotal+=updates.length;
+  status(`Индексирую заметки: ${processed.toLocaleString("ru-RU")} / ${entries.length.toLocaleString("ru-RU")} · обновлено ${changedTotal.toLocaleString("ru-RU")}`);
+  await new Promise(resolve=>setTimeout(resolve,0));
+ }
+ if(fallbackRebuild){
+  S.memoryLinks.clear();S.memoryByPath.clear();S.memoryTerms.clear();S.memoryTermsSorted=null;S.noteMeta.clear();
+  processed=0;readErrors=0;
+  for(let offset=0;offset<entries.length;offset+=batchSize){
+   const batch=entries.slice(offset,offset+batchSize);
+   const records=await mapLimit(batch,8,async entry=>{
+    try{const file=await (await fileAt(entry.path)).getFile();return buildIndexRecord(entry,await file.text(),file);}
+    catch(error){return null;}
+   });
+   for(let i=0;i<records.length;i++){if(records[i])memoryAddRecord(records[i]);else readErrors++;}
+   processed+=batch.length;status(`Индекс в памяти: ${processed.toLocaleString("ru-RU")} / ${entries.length.toLocaleString("ru-RU")}`);
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }else if(!db){
+  // When IndexedDB is unavailable, every note is read and indexed in-memory.
+  // The memory maps are rebuilt on every app launch, but no file content is lost.
+ }
+ if(db&&S.indexDb){
+  const deleted=[...oldMap.keys()].filter(path=>!currentPaths.has(path));
+  for(let i=0;i<deleted.length;i+=200){await persistIndexBatch([],deleted.slice(i,i+200));}
+ }
+ for(const path of [...S.noteMeta.keys()])if(!currentPaths.has(path)){S.noteMeta.delete(path);memoryRemovePath(path);}
+ S.indexReady=true;
+ const base=S.indexError?`Индекс в памяти готов: ${S.noteMeta.size.toLocaleString("ru-RU")} заметок.`:`Индекс готов: ${S.noteMeta.size.toLocaleString("ru-RU")} заметок · изменено ${changedTotal.toLocaleString("ru-RU")}.`;
+ status(readErrors?`${base} Не удалось прочитать: ${readErrors}.`:`${base}${S.indexDb?" · сохранён локально":" · только в памяти до закрытия вкладки"}`,readErrors>0);
+}
+function scheduleIndexSync(){
+ S.indexSyncRequested=true;if(S.indexPromise)return S.indexPromise;
+ const runner=(async()=>{do{S.indexSyncRequested=false;await performIndexSync();}while(S.indexSyncRequested);})().catch(error=>{
+  S.indexError=error.message||String(error);S.indexReady=false;status(`Не удалось построить индекс: ${S.indexError}`,true);
+ });
+ S.indexPromise=runner;
+ runner.then(()=>{if(S.indexPromise===runner)S.indexPromise=null;if(S.indexSyncRequested)scheduleIndexSync();});
+ return runner;
+}
+async function indexSingleFile(path){
+ if(isMediaDocument(path))return;
+ if(S.indexPromise)await S.indexPromise;
+ const entry=getFileIndexes().byPath.get(path.toLowerCase())||{path,name:path.split("/").at(-1)};
+ const handle=await fileAt(path);const file=await handle.getFile();const record=buildIndexRecord(entry,await file.text(),file);
+ if(S.indexDb){await persistIndexBatch([record]);S.noteMeta.set(path,toPublicMeta(record.meta));}
+ else memoryAddRecord(record);
+ S.backlinkCache.clear();
+}
+async function searchIndexPaths(query,mode,version=S.searchVersion){
+ const tokens=tokenizeSearchText(mode==="tags"?query.replace(/^#/ ,""):query);
+ if(!tokens.length)return [];
+ if(S.indexDb&&S.vaultId){
+  const db=S.indexDb,vaultId=S.vaultId;
+  const prefixes=tokens.map(token=>mode==="tags"?"tag|"+token:token);
+  const tx=db.transaction("terms","readonly");
+  const sets=prefixes.map(prefix=>new Promise((resolve,reject)=>{
+   const result=new Set();
+   let request,scanned=0;
+   try{request=tx.objectStore("terms").openCursor(IDBKeyRange.bound([vaultId,prefix],[vaultId,prefix+"\uffff"]));}
+   catch(error){reject(error);return;}
+   request.onsuccess=()=>{
+    if(version!==S.searchVersion||query!==S.query){try{tx.abort()}catch(e){}resolve(null);return;}
+    const cursor=request.result;
+    if(!cursor){resolve(result);return;}
+    for(const path of cursor.value.paths||[])result.add(path);
+    if(++scanned%1500===0)status(`Поиск по индексу слов «${prefix}»: ${scanned.toLocaleString("ru-RU")} терминов…`);
+    cursor.continue();
+   };
+   request.onerror=()=>reject(request.error||new Error("Не удалось прочитать поисковый индекс"));
+  }));
+  let found;
+  try{found=await Promise.all(sets);}catch(error){try{tx.abort()}catch(e){}throw error;}
+  if(version!==S.searchVersion||query!==S.query||found.some(set=>set===null))return [];
+  found.sort((a,b)=>a.size-b.size);
+  if(!found.length)return [];
+  let result=new Set(found[0]);
+  for(let i=1;i<found.length&&result.size;i++){
+   const next=found[i];result=new Set([...result].filter(path=>next.has(path)));
+  }
+  return [...result].filter(path=>getFileIndexes().byPath.has(path.toLowerCase()));
+ }
+ // Memory fallback uses the same inverted index, but is session-only.
+ const prefixes=tokens.map(token=>mode==="tags"?"tag|"+token:token);
+ const sets=prefixes.map(memoryPrefixMatches).sort((a,b)=>a.size-b.size);
+ if(!sets.length||!sets[0].size)return [];
+ let result=new Set(sets[0]);
+ for(let i=1;i<sets.length&&result.size;i++)result=new Set([...result].filter(path=>sets[i].has(path)));
+ if(version!==S.searchVersion||query!==S.query)return [];
+ return [...result].filter(path=>getFileIndexes().byPath.has(path.toLowerCase()));
+}
+async function getBacklinks(targetPath){
+ if(S.indexPromise)await S.indexPromise;
+ if(S.backlinkCache.has(targetPath))return S.backlinkCache.get(targetPath);
+ let result=[];
+ if(S.indexDb&&S.vaultId){
+  result=await new Promise((resolve,reject)=>{
+   const tx=S.indexDb.transaction("links","readonly");const store=tx.objectStore("links");
+   const request=store.index("byVaultTarget").getAll(IDBKeyRange.only([S.vaultId,targetPath]));
+   request.onsuccess=()=>resolve(request.result.map(row=>({path:row.sourcePath,context:row.context||"Ссылка в заметке"})));
+   request.onerror=()=>reject(request.error||new Error("Не удалось прочитать обратные ссылки"));
+  });
+ }else{
+  result=[...(S.memoryLinks.get(targetPath)||[])].map(path=>({path,context:"Ссылка в заметке"}));
+ }
+ S.backlinkCache.set(targetPath,result);return result;
+}
+function collectLinksFromText(text){
+ const clean=String(text||"").replace(/```[\s\S]*?```/g,"").replace(/~~~[\s\S]*?~~~/g,"").replace(/`[^`\n]*`/g,"");
+ const links=[];let m;
+ const wiki=/\[\[([^\]]+)\]\]/g;
+ while((m=wiki.exec(clean)))links.push({target:m[1],kind:"wiki",context:m[1].split("|").at(-1)});
+ const markdown=/(?<!!)\[([^\]]+)\]\((<[^>]+>|[^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
+ while((m=markdown.exec(clean))){
+  const target=m[2].startsWith("<")&&m[2].endsWith(">")?m[2].slice(1,-1):m[2];
+  if(!isExternalUrl(target)&&!target.startsWith("//"))links.push({target,kind:"markdown",context:m[1]});
+ }
+ return links;
+}
+function invalidateLinkIndex(){S.backlinkCache.clear();}
+async function getLinkIndex(){const target=S.active;return new Map([[target,new Map((await getBacklinks(target)).map(item=>[item.path,item]))]]);}
+async function findFilesByName(dir,name,prefix=""){
+ const found=[];
+ for await(const [entryName,handle] of dir.entries()){
+  if(entryName.startsWith("."))continue;
+  const path=prefix?prefix+"/"+entryName:entryName;
+  if(handle.kind==="file"&&entryName.toLowerCase()===name.toLowerCase())found.push({handle,path});
+  else if(handle.kind==="directory")found.push(...await findFilesByName(handle,name,path));
+ }
+ return found;
+}
+async function resolveImageFile(rawPath){
+ const raw=String(rawPath||"").split("|")[0].trim();
+ const parts=safeVaultSegments(raw);const clean=parts.join("/");
+ try{return await fileAt(clean)}catch(e){}
+ if(!clean.includes("/")){
+  const currentDir=S.active&&S.active.includes("/")?S.active.slice(0,S.active.lastIndexOf("/")):"";
+  if(currentDir){try{return await fileAt(currentDir+"/"+clean)}catch(e){}}
+  const matches=await findFilesByName(S.root,clean);
+  if(matches.length===1)return matches[0].handle;
+  if(matches.length>1)throw new Error("Найдено несколько файлов с именем «"+clean+"». Укажи папку в ссылке.");
+ }
+ throw new Error("Медиафайл не найден: "+clean);
+}
+async function loadEmbeddedMedia(root){
+ const nodes=[...root.querySelectorAll("img[data-image-path],video[data-media-path]")];
+ for(const media of nodes){
+  if(media.dataset.objectUrl)continue;
+  const path=media.dataset.imagePath||media.dataset.mediaPath||"";
+  try{
+   const handle=await resolveImageFile(path),file=await handle.getFile(),mime=mediaMimeForFile(file,path);
+   const expectedVideo=media.tagName.toLowerCase()==="video";
+   if(!mime||expectedVideo&&!mime.startsWith("video/")||!expectedVideo&&!mime.startsWith("image/"))throw new Error("Тип медиафайла не соответствует формату вставки или не поддерживается.");
+   const blob=file.type===mime?file:new Blob([file],{type:mime}),url=URL.createObjectURL(blob);
+   if(!media.isConnected){URL.revokeObjectURL(url);continue;}
+   media.src=url;media.dataset.objectUrl=url;if(expectedVideo)media.load();
+  }catch(error){
+   if(media.tagName.toLowerCase()==="img")media.alt=(media.alt||"Изображение")+" ("+error.message+")";
+   else media.setAttribute("data-error",error.message||String(error));
+   media.classList.add("missing");
+  }
+ }
+}
+function scheduleAutoSave(){clearTimeout(S.saveTimer);S.saveTimer=setTimeout(()=>{S.saveTimer=0;if(S.active&&S.dirty.has(S.active))void saveCurrent(true)},1000)}
+function markDirty(){invalidateLinkIndex();S.editVersion++;if(S.active){S.dirty.add(S.active);const tab=current();if(tab){tab.frontmatter=S.frontmatter;tab.body=S.body;}}renderTabs();$("saveNote").disabled=!S.active;$("saveAll").disabled=S.dirty.size===0;status("Изменения ожидают сохранения…");scheduleAutoSave()}
+function readActiveFromEditor(){
+ if(!S.editor)return;
+ if(isCodeDocument(S.active))S.body=S.editor.value;
+ else if(S.sourceMode){const p=splitFrontmatter(S.editor.value);S.frontmatter=p.front;S.body=p.body;}
+ else S.body=htmlToMarkdown(S.editor);
+ const tab=current();if(tab){tab.frontmatter=S.frontmatter;tab.body=S.body;}
+}
+async function openFile(path){
+ let tab=S.openTabs.find(x=>x.path===path);
+ if(!tab){try{
+  const h=await fileAt(path);const f=await h.getFile();let frontmatter="",body="",jsonValid=null;
+  if(isMediaDocument(path)){
+   const mime=mediaMimeForFile(f,path);if(!mime)throw new Error("Формат медиафайла не поддерживается.");
+   tab={path,handle:h,frontmatter,body,isMedia:true,isImage:isImageDocument(path),isVideo:isVideoDocument(path),mediaType:mime,mediaSize:f.size,mediaLastModified:f.lastModified};
+  }else{
+   const raw=await f.text();body=raw;
+   if(/\.md$/i.test(path)){const parsed=splitFrontmatter(raw);frontmatter=parsed.front;body=parsed.body;}
+   else if(/\.json$/i.test(path)){
+    try{body=JSON.stringify(JSON.parse(raw.replace(/^\uFEFF/,"")),null,2);jsonValid=true;}catch(error){jsonValid=false;}
+   }
+   tab={path,handle:h,frontmatter,body,jsonValid};
+   if(jsonValid===false)status(`Файл ${path} содержит некорректный JSON. Показан исходный текст.`,true);
+  }
+  S.openTabs.push(tab);
+ }catch(e){status(e.message,true);return}}
+ await activateTab(path);
+}
+async function activateTab(path){
+ const tab=S.openTabs.find(x=>x.path===path);if(!tab)return false;
+ if(S.active&&S.active!==path&&S.dirty.has(S.active)){
+  const previous=S.active;const saved=await saveCurrent();
+  if(saved===false||S.dirty.has(previous))return false;
+ }
+ if(S.active&&S.editor)readActiveFromEditor();
+ S.active=path;S.frontmatter=tab.frontmatter;S.body=tab.body;S.codeEditMode=false;if(isCodeDocument(path))S.sourceMode=false;
+ $("path").textContent=path;makeEditor();updateEditorModeButton();renderTabs();renderTree();enableDoc(true);$("saveNote").disabled=isMediaDocument(path)||!S.dirty.has(path);$("statusStats").textContent=tab.isMedia?`${tab.isVideo?"Видео":"Изображение"} · ${formatBytes(tab.mediaSize||0)}`:`${S.body.length.toLocaleString("ru-RU")} символов`;
+ return true;
+}
+function enableDoc(on){
+ const image=on&&isMediaDocument(S.active);
+ $("editSource").disabled=!on||image;$("saveNote").disabled=!on||image||!S.dirty.has(S.active);
+ $("rename").disabled=!on;$("delete").disabled=!on;$("insertImage").disabled=!on||image||isCodeDocument(S.active);
+ $("insertTemplate").disabled=!on||image||isCodeDocument(S.active)||!String(S.active||"").toLowerCase().endsWith(".md");
+}
+function updateEditorModeButton(){
+ const button=$("editSource");if(isMediaDocument(S.active)){button.textContent="Просмотр";button.disabled=true;return;}if(isCodeDocument(S.active))button.textContent=S.codeEditMode?"Просмотр":"Редактировать";
+ else button.textContent=S.sourceMode?"WYSIWYG":"Markdown";
+}
+function serializeDocument(path,frontmatter,body){
+ if(/\.json$/i.test(path)){
+  const parsed=JSON.parse(body);return JSON.stringify(parsed,null,2)+"\n";
+ }
+ if(isCodeDocument(path))return body;
+ return (frontmatter?frontmatter+"\n":"")+body;
+}
+async function saveCurrent(automatic=false){
+ if(!automatic)clearTimeout(S.saveTimer);
+ if(!S.active)return false;
+ const path=S.active;
+ if(S.savePromise){
+  const result=await S.savePromise;
+  if(result===false)return false;
+  if(S.active!==path)return !S.dirty.has(path);
+  if(!S.dirty.has(path))return true;
+ }
+ readActiveFromEditor();const tab=current();if(!tab)return false;
+ let content;try{content=serializeDocument(path,S.frontmatter,S.body);}catch(error){status(`Не удалось сохранить ${path}: ${error.message}`,true);return false;}
+ const version=S.editVersion;
+ const task=(async()=>{
+  try{
+   status(automatic?"Автосохранение…":"Сохранение…");
+   await writeFileHandle(tab.handle,content);
+   if(/\.json$/i.test(path))S.body=content.replace(/\n$/,"");
+   tab.frontmatter=S.frontmatter;tab.body=S.body;tab.jsonValid=true;
+   if(S.active===path&&S.editVersion===version){S.dirty.delete(path);}
+   await indexSingleFile(path);renderTabs();$("saveNote").disabled=!S.active||!S.dirty.has(S.active);$("saveAll").disabled=S.dirty.size===0;
+   if(S.active===path){$("statusStats").textContent=`${content.length.toLocaleString("ru-RU")} символов`;if(S.query)search();}
+   if(S.dirty.has(path)){status("Есть новые изменения — сохранение будет повторено.");scheduleAutoSave();}
+   else status(automatic?"Автосохранение завершено.":"Сохранено.");
+   if(S.active===path&&isCodeDocument(path)&&S.codeEditMode){S.codeEditMode=false;makeEditor();updateEditorModeButton();}
+   return true;
+  }catch(error){status(`Не удалось сохранить ${path}: ${error.message||error}`,true);return false;}
+ })();
+ S.savePromise=task;
+ try{return await task;}finally{if(S.savePromise===task)S.savePromise=null;}
+}
+async function saveAll(){
+ clearTimeout(S.saveTimer);if(S.savePromise&&!(await S.savePromise))return false;
+ if(S.editor)readActiveFromEditor();const activeVersion=S.editVersion;const pending=S.openTabs.filter(tab=>S.dirty.has(tab.path));
+ for(const tab of pending){const body=tab.path===S.active?S.body:tab.body;try{if(/\.json$/i.test(tab.path))JSON.parse(body);}catch(error){status(`Не сохранён ${tab.path}: некорректный JSON (${error.message}).`,true);return false;}}
+ const saved=[];
+ for(const tab of pending){const raw=tab.path===S.active?S.frontmatter:tab.frontmatter;const body=tab.path===S.active?S.body:tab.body;let content;
+  try{content=serializeDocument(tab.path,raw,body);}catch(error){status(`Не сохранён ${tab.path}: ${error.message}`,true);return false;}
+  try{await writeFileHandle(tab.handle,content);}catch(error){status(`Не удалось сохранить ${tab.path}: ${error.message||error}`,true);return false;}if(/\.json$/i.test(tab.path)){tab.body=content.replace(/\n$/,"");if(tab.path===S.active)S.body=tab.body;}if(tab.path!==S.active||S.editVersion===activeVersion)S.dirty.delete(tab.path);saved.push(tab.path);
+ }
+ for(const path of saved)await indexSingleFile(path);renderTabs();$("saveAll").disabled=S.dirty.size===0;$("saveNote").disabled=!S.active||!S.dirty.has(S.active);if(S.dirty.has(S.active))scheduleAutoSave();status(S.dirty.size?`Сохранено файлов: ${saved.length}. Остались новые изменения.`:`Сохранено файлов: ${saved.length}. Поисковый индекс обновлён.`);if(S.query)search();if(isCodeDocument(S.active)&&S.codeEditMode){S.codeEditMode=false;makeEditor();updateEditorModeButton();}
+ return true;
+}
+async function openWiki(target){return navigateTarget(target,S.active,"wiki");}
+function relativeVaultPath(fromFilePath,toPath){
+ const from=fromFilePath.split("/").slice(0,-1),to=toPath.split("/");let common=0;
+ while(common<from.length&&common<to.length&&from[common].toLowerCase()===to[common].toLowerCase())common++;
+ return [...Array(from.length-common).fill(".."),...to.slice(common)].join("/")||to.at(-1);
+}
+function rewriteLinksForRename(text,sourcePath,oldPath,newPath,basenameUnique){
+ const oldNoExt=oldPath.replace(/\.md$/i,""),newNoExt=newPath.replace(/\.md$/i,"");
+ let updated=String(text).replace(/\[\[([^\]]+)\]\]/g,(whole,inside)=>{
+  const parts=inside.split("|"),rawTarget=parts[0],found=resolveInternalTarget(rawTarget,sourcePath,"wiki");
+  if(!found||found.path.toLowerCase()!==oldPath.toLowerCase())return whole;
+  const suffixIndex=rawTarget.search(/[\#^]/),suffix=suffixIndex>=0?rawTarget.slice(suffixIndex):"";
+  return `[[${newNoExt}${suffix}${parts.length>1?"|"+parts.slice(1).join("|"):""}]]`;
+ });
+ updated=updated.replace(/(!?\[[^\]]*\]\()(<[^>]+>|[^)\s]+)(\s+["'][^"']*["'])?\)/g,(whole,prefix,wrapped,suffix="")=>{
+  const target=wrapped.startsWith("<")&&wrapped.endsWith(">")?wrapped.slice(1,-1):wrapped;
+  if(isExternalUrl(target)||target.startsWith("//")||/^[a-z][a-z0-9+.-]*:/i.test(target))return whole;
+  const found=resolveInternalTarget(target,sourcePath,"markdown");
+  if(!found||found.path.toLowerCase()!==oldPath.toLowerCase())return whole;
+  const hashIndex=target.indexOf("#"),fragment=hashIndex>=0?target.slice(hashIndex):"";
+  let dest=target.startsWith("/")?"/"+newPath:relativeVaultPath(sourcePath,newPath);
+  if(!/\.md$/i.test(target.split("#")[0]))dest=dest.replace(/\.md$/i,"");
+  const rendered=wrapped.startsWith("<")?`<${dest}${fragment}>`:`${dest}${fragment}`;
+  return `${prefix}${rendered}${suffix})`;
+ });
+ return updated;
+}
+async function planWikiLinkUpdates(oldPath,newPath){
+ const all=await scan(S.root),updates=[];let rollbackBytes=0;
+ for(const entry of all.filter(x=>x.kind==="file"&&/\.md$/i.test(x.path))){
+  const handle=await fileAt(entry.path),file=await handle.getFile(),original=await file.text();
+  const updated=rewriteLinksForRename(original,entry.path,oldPath,newPath,false);
+  if(updated!==original){rollbackBytes+=original.length*2;if(rollbackBytes>128*1024*1024)throw new Error("Переименование затронет слишком большой объём заметок (более 128 МБ снимков для отката). Выполни переименование меньшими партиями или вручную.");updates.push({path:entry.path,handle,original,updated});}
+ }
+ return updates;
+}
+async function updateWikiLinksAfterRename(oldPath,newPath){
+ const updates=await planWikiLinkUpdates(oldPath,newPath),written=[];
+ try{
+  for(const update of updates){await writeFileHandle(update.handle,update.updated);written.push(update);}
+  return {changed:written.length,updates};
+ }catch(error){
+  const rollbackErrors=[];
+  for(const update of written.reverse())try{await writeFileHandle(update.handle,update.original);}catch(rollbackError){rollbackErrors.push(`${update.path}: ${rollbackError.message||rollbackError}`);}
+  if(rollbackErrors.length)throw new Error(`Не удалось завершить переименование; часть ссылок могла остаться изменённой. Ошибки отката: ${rollbackErrors.join("; ")}`);
+  throw error;
+ }
+}
+function mappedPath(path,pathMap){return pathMap.get(String(path||"").toLowerCase())||path;}
+function rewriteLinksForPathMap(text,sourcePath,pathMap){
+ const newSourcePath=mappedPath(sourcePath,pathMap),sourceMoved=newSourcePath!==sourcePath;
+ let updated=String(text).replace(/\[\[([^\]]+)\]\]/g,(whole,inside)=>{
+  const parts=inside.split("|"),rawTarget=parts[0],found=resolveInternalTarget(rawTarget,sourcePath,"wiki");
+  if(!found)return whole;
+  const newTarget=mappedPath(found.path,pathMap),targetMoved=newTarget!==found.path;
+  const rawPath=rawTarget.split(/[\#^]/,1)[0];
+  const explicit=rawPath.includes("/")||rawPath.startsWith(".");
+  if(!targetMoved&&!(sourceMoved&&(!explicit||/^(?:\.\.?\/)/.test(rawPath))))return whole;
+  let destination=rawPath.startsWith("/")?"/"+newTarget:sourceMoved&&!targetMoved?relativeVaultPath(newSourcePath,newTarget):rawPath.startsWith(".")?relativeVaultPath(newSourcePath,newTarget):newTarget;
+  destination=destination.replace(/\.md$/i,"");
+  const suffixIndex=rawTarget.search(/[\#^]/),suffix=suffixIndex>=0?rawTarget.slice(suffixIndex):"";
+  return `[[${destination}${suffix}${parts.length>1?"|"+parts.slice(1).join("|"):""}]]`;
+ });
+ updated=updated.replace(/(!?\[[^\]]*\]\()(<[^>]+>|[^)\s]+)(\s+["'][^"']*["'])?\)/g,(whole,prefix,wrapped,suffix="")=>{
+  const target=wrapped.startsWith("<")&&wrapped.endsWith(">")?wrapped.slice(1,-1):wrapped;
+  if(isExternalUrl(target)||target.startsWith("//")||/^[a-z][a-z0-9+.-]*:/i.test(target))return whole;
+  const found=resolveInternalTarget(target,sourcePath,"markdown");if(!found)return whole;
+  const newTarget=mappedPath(found.path,pathMap),targetMoved=newTarget!==found.path;
+  if(!sourceMoved&&!targetMoved)return whole;
+  const hashIndex=target.indexOf("#"),fragment=hashIndex>=0?target.slice(hashIndex):"",pathPart=target.split("#")[0];
+  let destination;
+  if(pathPart.startsWith("/"))destination=targetMoved?"/"+newTarget:pathPart;
+  else destination=relativeVaultPath(newSourcePath,newTarget);
+  if(!/\.md$/i.test(pathPart))destination=destination.replace(/\.md$/i,"");
+  const rendered=wrapped.startsWith("<")?`<${destination}${fragment}>`:`${destination}${fragment}`;
+  return `${prefix}${rendered}${suffix})`;
+ });
+ return updated;
+}
+function resolveAnyMarkdownTarget(raw,sourcePath,availablePaths){
+ let path=String(raw||"").split(/[?#]/,1)[0].trim();if(!path)return null;
+ try{path=decodeURIComponent(path)}catch(error){}
+ const sourceDir=sourcePath.includes("/")?sourcePath.slice(0,sourcePath.lastIndexOf("/")):"";
+ const candidates=path.startsWith("/")?[normalizeVaultPath(path)]:[normalizeVaultPath(sourceDir?sourceDir+"/"+path:path),normalizeVaultPath(path)];
+ for(const candidate of candidates)if(candidate&&availablePaths.has(candidate.toLowerCase()))return candidate;
+ return resolveInternalTarget(raw,sourcePath,"markdown")?.path||null;
+}
+function resolveAnyVaultTarget(raw,sourcePath,availablePaths){
+ let path=String(raw||"").split("|")[0].split(/[\#^]/,1)[0].trim();if(!path)return null;
+ try{path=decodeURIComponent(path)}catch(error){}
+ const sourceDir=sourcePath.includes("/")?sourcePath.slice(0,sourcePath.lastIndexOf("/")):"";
+ let candidates=[];
+ if(path.startsWith("/"))candidates=[normalizeVaultPath(path)];
+ else if(/^(?:\.\/|\.\.\/)/.test(path))candidates=[normalizeVaultPath((sourceDir?sourceDir+"/":"")+path)];
+ else if(path.includes("/"))candidates=[normalizeVaultPath(path)];
+ else candidates=[normalizeVaultPath(sourceDir?sourceDir+"/"+path:path),normalizeVaultPath(path)];
+ for(const candidate of candidates)if(candidate&&availablePaths.has(candidate.toLowerCase()))return candidate;
+ const md=resolveInternalTarget(path,sourcePath,"wiki");return md?.path||null;
+}
+function rewriteWikiEmbedsForPathMap(text,sourcePath,pathMap,availablePaths){
+ const newSourcePath=mappedPath(sourcePath,pathMap),sourceMoved=newSourcePath!==sourcePath;
+ return String(text).replace(/(!?)\[\[([^\]]+)\]\]/g,(whole,embed,inside)=>{
+  const parts=inside.split("|"),rawTarget=parts[0],rawPath=rawTarget.split(/[\#^]/,1)[0];
+  const oldTarget=resolveAnyVaultTarget(rawTarget,sourcePath,availablePaths);if(!oldTarget||/\.md$/i.test(oldTarget))return whole;
+  const newTarget=mappedPath(oldTarget,pathMap),targetMoved=newTarget!==oldTarget;
+  if(!sourceMoved&&!targetMoved)return whole;
+  const suffixIndex=rawTarget.search(/[\#^]/),suffix=suffixIndex>=0?rawTarget.slice(suffixIndex):"";
+  let destination=rawPath.startsWith("/")?(targetMoved?"/"+newTarget:rawPath):sourceMoved&&!targetMoved?relativeVaultPath(newSourcePath,newTarget):newTarget;
+  return `${embed}[[${destination}${suffix}${parts.length>1?"|"+parts.slice(1).join("|"):""}]]`;
+ });
+}
+async function collectAllVaultEntries(){
+ const out=[],stack=[{dir:S.root,prefix:""}];
+ while(stack.length){const current=stack.pop();for await(const [name,handle] of current.dir.entries()){const path=current.prefix?current.prefix+"/"+name:name;out.push({kind:handle.kind,path,name,handle});if(handle.kind==="directory")stack.push({dir:handle,prefix:path});}}
+ return out;
+}
+async function planPathMapLinkUpdates(pathMap,allEntries=null){
+ const all=allEntries||await collectAllVaultEntries(),updates=[],availablePaths=new Set(all.filter(x=>x.kind==="file").map(x=>x.path.toLowerCase())),markdownEntries=all.filter(x=>x.kind==="file"&&/\.md$/i.test(x.path));let rollbackBytes=0;
+ for(let index=0;index<markdownEntries.length;index++){
+  const entry=markdownEntries[index];
+  if(index%200===0)status(`Проверяю ссылки… ${index.toLocaleString("ru-RU")} из ${markdownEntries.length.toLocaleString("ru-RU")}`);
+  const handle=entry.handle,file=await handle.getFile(),original=await file.text();
+  const sourcePath=entry.path,newSourcePath=mappedPath(sourcePath,pathMap);
+  // Update Obsidian-style embeds to images, PDFs and other non-Markdown files.
+  let updated=rewriteWikiEmbedsForPathMap(original,sourcePath,pathMap,availablePaths);
+  // Markdown links to attachments are not part of the search index either.
+  updated=updated.replace(/(!?\[[^\]]*\]\()(<[^>]+>|[^)\s]+)(\s+["'][^"']*["'])?\)/g,(whole,prefix,wrapped,suffix="")=>{
+   const target=wrapped.startsWith("<")&&wrapped.endsWith(">")?wrapped.slice(1,-1):wrapped;
+   if(isExternalUrl(target)||target.startsWith("//")||/^[a-z][a-z0-9+.-]*:/i.test(target))return whole;
+   const targetPath=resolveAnyMarkdownTarget(target,sourcePath,availablePaths);if(!targetPath||/\.md$/i.test(targetPath))return whole;
+   const newTarget=mappedPath(targetPath,pathMap),targetMoved=newTarget!==targetPath;
+   if(newSourcePath===sourcePath&&!targetMoved)return whole;
+   const hashIndex=target.indexOf("#"),queryIndex=target.indexOf("?"),suffixAt=[hashIndex,queryIndex].filter(index=>index>=0).sort((a,b)=>a-b)[0],trailing=suffixAt>=0?target.slice(suffixAt):"";
+   const oldPathPart=target.split(/[?#]/,1)[0];
+   const destination=oldPathPart.startsWith("/")?(targetMoved?"/"+newTarget:oldPathPart):relativeVaultPath(newSourcePath,newTarget);
+   const rendered=wrapped.startsWith("<")?`<${destination}${trailing}>`:`${destination}${trailing}`;
+   return `${prefix}${rendered}${suffix})`;
+  });
+  updated=rewriteLinksForPathMap(updated,sourcePath,pathMap);
+  if(updated!==original){rollbackBytes+=original.length*2;if(rollbackBytes>128*1024*1024)throw new Error("Перемещение затронет слишком большой объём заметок (более 128 МБ снимков для отката). Перемещай папки меньшими партиями или вручную.");updates.push({path:entry.path,handle,original,updated});}
+ }
+ return updates;
+}
+async function applyPlannedLinkUpdates(updates){
+ const written=[];
+ try{for(const update of updates){await writeFileHandle(update.handle,update.updated);written.push(update);}return written;}
+ catch(error){const rollbackErrors=[];for(const update of written.reverse())try{await writeFileHandle(update.handle,update.original);}catch(rollbackError){rollbackErrors.push(`${update.path}: ${rollbackError.message||rollbackError}`);}if(rollbackErrors.length)throw new Error(`Не удалось обновить ссылки. Ошибки отката: ${rollbackErrors.join("; ")}`);throw error;}
+}
+async function rollbackPlannedLinkUpdates(updates){const errors=[];for(const update of [...updates].reverse())try{await writeFileHandle(update.handle,update.original);}catch(error){errors.push(`${update.path}: ${error.message||error}`);}return errors;}
+function captureImageInsertionPoint(){
+ if(S.editor instanceof HTMLTextAreaElement)return {kind:"text",start:S.editor.selectionStart??S.editor.value.length,end:S.editor.selectionEnd??S.editor.value.length};
+ const selection=window.getSelection();
+ if(selection?.rangeCount&&S.editor?.contains(selection.anchorNode))return {kind:"dom",range:selection.getRangeAt(0).cloneRange()};
+ if(S.editor){const range=document.createRange();range.selectNodeContents(S.editor);range.collapse(false);return {kind:"dom",range};}
+ return null;
+}
+function mediaFilenameParts(file){
+ const rawName=String(file?.name||"").replace(/\\/g,"/").split("/").at(-1);
+ const dot=rawName.lastIndexOf("."),rawExt=dot>0?rawName.slice(dot+1).toLowerCase():"";
+ const mime=String(file?.type||"").toLowerCase().split(";")[0].trim();
+ const kind=mime.startsWith("video/")||VIDEO_MEDIA_EXTENSIONS.has(rawExt)?"video":"image";
+ const extSet=kind==="video"?VIDEO_MEDIA_EXTENSIONS:IMAGE_MEDIA_EXTENSIONS;
+ let ext=rawExt;
+ if(!extSet.has(ext))ext=MEDIA_MIME_EXTENSIONS[mime]||"";
+ if(!ext||!extSet.has(ext))throw new Error("Не удалось определить поддерживаемый формат медиафайла.");
+ let stem=dot>0?rawName.slice(0,dot):rawName;
+ stem=stem.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,"-").replace(/[. ]+$/g,"").replace(/^[. ]+/g,"").trim();
+ if(!stem)stem=kind==="video"?"clipboard-video":"clipboard-image";
+ if(stem.length>100)stem=stem.slice(0,100).replace(/[. ]+$/g,"");
+ const effectiveMime=(mime.startsWith("image/")||mime.startsWith("video/"))?mime:mediaMimeForPath("file."+ext);
+ return {stem,ext,mime:effectiveMime,kind};
+}
+function escapeRegExp(value){return String(value).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+let mediaSaveQueue=Promise.resolve();
+async function saveAttachment(file){
+ if(!isSupportedMediaFile(file))throw new Error("Поддерживаются фото и видео. SVG и другие активные форматы не принимаются.");
+ const parts=mediaFilenameParts(file);
+ const maxSize=parts.kind==="video"?2*1024*1024*1024:100*1024*1024;
+ if(file.size>maxSize)throw new Error(parts.kind==="video"?"Видео слишком большое (максимум 2 ГБ).":"Изображение слишком большое (максимум 100 МБ).");
+ const task=mediaSaveQueue.then(async()=>{
+  const folder=await S.root.getDirectoryHandle("_media",{create:true});
+  const pattern=new RegExp("^media_"+escapeRegExp(parts.stem)+"_(\\d+)\\."+escapeRegExp(parts.ext)+"$","i");
+  let maxCounter=0;
+  for await(const [name,entry] of folder.entries()){
+   if(entry.kind!=="file")continue;
+   const match=name.match(pattern);if(match)maxCounter=Math.max(maxCounter,Number(match[1])||0);
+  }
+  let counter=maxCounter+1,candidate="";
+  while(true){
+   candidate=`media_${parts.stem}_${counter}.${parts.ext}`;
+   try{await folder.getFileHandle(candidate);counter++;}
+   catch(error){if(error.name==="NotFoundError")break;throw error;}
+  }
+  await createNewFile(folder,candidate,file);
+  return {path:`_media/${candidate}`,file,name:candidate,kind:parts.kind,mime:parts.mime};
+ });
+ mediaSaveQueue=task.catch(()=>{});
+ return task;
+}
+function restoreDomRange(range){const selection=window.getSelection();if(!selection||!S.editor)return;selection.removeAllRanges();selection.addRange(range);}
+async function insertImageFiles(files,point=captureImageInsertionPoint()){
+ if(!S.active||!S.editor||isCodeDocument(S.active)||isMediaDocument(S.active))return;
+ if(!files?.length)return;
+ if(!point)point=captureImageInsertionPoint();
+ let textPosition=point?.kind==="text"?point.start:null;let domRange=point?.kind==="dom"?point.range:null;let inserted=0;
+ try{
+  for(const file of files){
+   if(!isSupportedMediaFile(file))continue;
+   const saved=await saveAttachment(file);const markdown=`![[${saved.path}]]`;
+   if(point?.kind==="text"&&S.editor instanceof HTMLTextAreaElement){
+    const before=S.editor.value.slice(0,textPosition),after=S.editor.value.slice(point.end);
+    S.editor.value=before+markdown+after;textPosition+=markdown.length;point.end=textPosition;
+   }else if(S.editor.isContentEditable){
+    if(!domRange){domRange=document.createRange();domRange.selectNodeContents(S.editor);domRange.collapse(false);}
+    let media;
+    if(saved.kind==="video"){
+     media=document.createElement("video");media.controls=true;media.playsInline=true;media.preload="metadata";media.dataset.mediaPath=saved.path;media.contentEditable="false";
+    }else{
+     media=document.createElement("img");media.alt=file.name||"Изображение";media.dataset.imagePath=saved.path;media.dataset.obsidianEmbed="true";
+    }
+    media.dataset.obsidianEmbed="true";media.src=URL.createObjectURL(file);media.dataset.objectUrl=media.src;media.style.maxWidth="100%";
+    domRange.deleteContents();domRange.insertNode(media);const spacer=document.createTextNode(" ");media.after(spacer);domRange.setStartAfter(spacer);domRange.collapse(true);
+   }
+   inserted++;
+  }
+  if(inserted){
+   if(S.editor instanceof HTMLTextAreaElement){S.editor.focus();S.editor.setSelectionRange(textPosition,textPosition);S.editor.dispatchEvent(new Event("input",{bubbles:true}));}
+   else if(S.editor?.isContentEditable){restoreDomRange(domRange);S.editor.dispatchEvent(new Event("input",{bubbles:true}));}
+   clearTimeout(S.saveTimer);S.saveTimer=0;
+   const noteSaved=await saveCurrent(true);
+   if(noteSaved)status(`Добавлено медиафайлов: ${inserted}. Файлы сохранены в _media/ и заметка сохранена.`);
+   else status(`Медиафайлы сохранены в _media/, но ссылку в заметке сохранить не удалось. Нажми Ctrl+S / Cmd+S после устранения ошибки.`,true);
+  }
+ }catch(error){status(error.message||String(error),true)}
+}
+const PASTE_ALLOWED_TAGS=new Set(["A","B","STRONG","I","EM","S","DEL","U","BR","P","DIV","SPAN","H1","H2","H3","H4","H5","H6","UL","OL","LI","BLOCKQUOTE","PRE","CODE","TABLE","THEAD","TBODY","TR","TH","TD","HR"]);
+const PASTE_DROP_CONTENT=new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","SVG","MATH","TEMPLATE","FORM","VIDEO","AUDIO","CANVAS"]);
+function sanitizeClipboardNode(node){
+ if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue||"");
+ if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+ const source=node,tag=source.tagName;
+ if(PASTE_DROP_CONTENT.has(tag))return document.createDocumentFragment();
+ if(tag==="IMG")return document.createTextNode(source.getAttribute("alt")||"");
+ if(tag==="INPUT"){
+  if(source.getAttribute("type")?.toLowerCase()!=="checkbox")return document.createDocumentFragment();
+  const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.className="task-checkbox";checkbox.contentEditable="false";checkbox.checked=source.hasAttribute("checked");checkbox.setAttribute("aria-label",checkbox.checked?"Отметить как невыполненное":"Отметить как выполненное");return checkbox;
+ }
+ if(!PASTE_ALLOWED_TAGS.has(tag)){
+  const fragment=document.createDocumentFragment();for(const child of source.childNodes)fragment.append(sanitizeClipboardNode(child));return fragment;
+ }
+ const element=document.createElement(tag.toLowerCase());
+ if(tag==="A"){
+  const wiki=source.getAttribute("data-wikilink"),file=source.getAttribute("data-filelink"),external=source.getAttribute("data-external-link"),href=source.getAttribute("href")||"";
+  if(wiki&&!/[\u0000-\u001f\u007f]/.test(wiki)&&!/^\s*(?:javascript|data|vbscript|file):/i.test(wiki)){element.dataset.wikilink=wiki;element.href="#";element.contentEditable="false";}
+  else if(file&&!/[\u0000-\u001f\u007f]/.test(file)&&!/^\s*(?:javascript|data|vbscript|file):/i.test(file)){element.dataset.filelink=file;element.href="#";element.contentEditable="false";}
+  else{
+   const safeExternal=normalizeExternalUrl(external||href);
+   if(safeExternal){element.dataset.externalLink=safeExternal;element.href="#";element.contentEditable="false";}
+   else if(href&&!/^[a-z][a-z0-9+.-]*:/i.test(href)&&!href.startsWith("//")&&!/[\u0000-\u001f\u007f\\]/.test(href)){element.dataset.filelink=href;element.href="#";element.contentEditable="false";}
+  }
+  const title=source.getAttribute("title");if(title)element.title=title.slice(0,500);
+ }
+ if(tag==="PRE"){
+  const lang=(source.getAttribute("data-language")||source.querySelector("code")?.className?.match(/language-([a-z0-9+#-]+)/i)?.[1]||"").toLowerCase();
+  if(/^[a-z0-9+#-]{1,24}$/.test(lang))element.dataset.language=lang;
+ }
+ if(tag==="CODE"){
+  const cls=source.className.match(/(?:^|\s)language-([a-z0-9+#-]{1,24})(?:\s|$)/i);if(cls)element.className=`language-${cls[1].toLowerCase()}`;
+ }
+ if(tag==="TH"||tag==="TD"){
+  for(const name of ["colspan","rowspan"]){const value=Number(source.getAttribute(name));if(Number.isInteger(value)&&value>=1&&value<=20)element.setAttribute(name,String(value));}
+ }
+ for(const child of source.childNodes)element.append(sanitizeClipboardNode(child));
+ return element;
+}
+function sanitizeClipboardHtml(html){
+ const parsed=new DOMParser().parseFromString(String(html||""),"text/html");
+ const fragment=document.createDocumentFragment();
+ for(const child of parsed.body.childNodes)fragment.append(sanitizeClipboardNode(child));
+ return fragment;
+}
+function insertSafeFragment(fragment,point){
+ const editor=S.editor;if(!editor?.isContentEditable)return false;
+ let range=point?.kind==="dom"?point.range.cloneRange():null;
+ const selection=window.getSelection();
+ if(!range&&selection?.rangeCount&&editor.contains(selection.anchorNode))range=selection.getRangeAt(0).cloneRange();
+ if(!range){range=document.createRange();range.selectNodeContents(editor);range.collapse(false);}
+ range.deleteContents();const last=fragment.lastChild;range.insertNode(fragment);
+ if(last){range.setStartAfter(last);range.collapse(true);selection?.removeAllRanges();selection?.addRange(range);}
+ editor.dispatchEvent(new Event("input",{bubbles:true}));return true;
+}
+function captureDropPoint(event){
+ let range=null;
+ if(document.caretRangeFromPoint)range=document.caretRangeFromPoint(event.clientX,event.clientY);
+ else if(document.caretPositionFromPoint){const pos=document.caretPositionFromPoint(event.clientX,event.clientY);if(pos){range=document.createRange();range.setStart(pos.offsetNode,pos.offset);range.collapse(true);}}
+ return range&&S.editor?.contains(range.startContainer)?{kind:"dom",range}:captureImageInsertionPoint();
+}
+function handleImagePaste(event){
+ if(!S.active||isCodeDocument(S.active))return;
+ const clipboard=event.clipboardData;if(!clipboard)return;
+ const files=[];
+ for(const item of Array.from(clipboard.items||[])){if(item.kind==="file"){const file=item.getAsFile();if(file&&isSupportedMediaFile(file))files.push(file);}}
+ if(!files.length)for(const file of Array.from(clipboard.files||[]))if(isSupportedMediaFile(file))files.push(file);
+ if(files.length){event.preventDefault();const point=captureImageInsertionPoint();void insertImageFiles(files,point);return;}
+ if(S.editor?.isContentEditable){
+  const html=clipboard.getData("text/html");
+  if(html){event.preventDefault();try{insertSafeFragment(sanitizeClipboardHtml(html),captureImageInsertionPoint());}catch(error){status(`Не удалось безопасно вставить содержимое: ${error.message||error}`,true);}return;}
+ }
+}
+function handleSafeDrop(event){
+ if(!S.editor||!S.active||isCodeDocument(S.active))return;
+ const transfer=event.dataTransfer;if(!transfer)return;
+ const files=Array.from(transfer.files||[]).filter(isSupportedMediaFile);
+ const point=S.editor.isContentEditable?captureDropPoint(event):captureImageInsertionPoint();
+ if(files.length){event.preventDefault();void insertImageFiles(files,point);return;}
+ if(!S.editor.isContentEditable)return;
+ const html=transfer.getData("text/html"),plain=transfer.getData("text/plain");
+ if(html){event.preventDefault();try{insertSafeFragment(sanitizeClipboardHtml(html),point);}catch(error){status(`Не удалось безопасно вставить содержимое: ${error.message||error}`,true);}}
+ else if(plain){event.preventDefault();insertSafeFragment(document.createTextNode(plain.replace(/\r\n?/g,"\n")),point);}
+}
+function insertImage(){
+ if(!S.active||isCodeDocument(S.active))return;
+ if(!S.root)return;
+ S.pendingImagePoint=captureImageInsertionPoint();
+ $("imageFilePicker").value="";$("imageFilePicker").click();
+}
+$('imageFilePicker').addEventListener('change',event=>{
+ const files=Array.from(event.target.files||[]);const point=S.pendingImagePoint||captureImageInsertionPoint();S.pendingImagePoint=null;
+ if(files.length)void insertImageFiles(files,point);
+});
+
+let templateEntries=[];
+let templateInsertionPoint=null;
+async function collectTemplateFiles(){
+ if(!S.root)throw new Error("Сначала открой хранилище.");
+ let templateRoot;
+ try{templateRoot=await dirAt("_templates");}
+ catch(error){if(error.name==="NotFoundError")throw new Error("Папка _templates не найдена в корне хранилища.");throw error;}
+ const found=[],stack=[{dir:templateRoot,prefix:"_templates"}];let visited=0;
+ while(stack.length){
+  const current=stack.pop();
+  for await(const [name,handle] of current.dir.entries()){
+   if(name.startsWith("."))continue;
+   const path=current.prefix+"/"+name;
+   if(handle.kind==="directory")stack.push({dir:handle,prefix:path});
+   else if(/\.(?:md|markdown|txt)$/i.test(name))found.push({path,name,handle});
+   if(++visited%300===0)await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }
+ found.sort((a,b)=>a.path.localeCompare(b.path,"ru",{numeric:true,sensitivity:"base"}));
+ const entries=[];
+ for(const item of found){
+  const file=await item.handle.getFile();
+  entries.push({path:item.path,name:item.path.slice("_templates/".length),text:await file.text()});
+ }
+ return entries;
+}
+function captureTemplateInsertionPoint(){
+ readActiveFromEditor();
+ if(!S.editor)return null;
+ if(S.sourceMode||S.editor instanceof HTMLTextAreaElement){
+  const editor=S.editor;
+  return {mode:"text",editor,start:editor.selectionStart??editor.value.length,end:editor.selectionEnd??editor.value.length};
+ }
+ const selection=getSelection();
+ if(selection&&selection.rangeCount&&S.editor.contains(selection.anchorNode)){
+  return {mode:"rich",editor:S.editor,range:selection.getRangeAt(0).cloneRange()};
+ }
+ const range=document.createRange();range.selectNodeContents(S.editor);range.collapse(false);
+ return {mode:"rich",editor:S.editor,range};
+}
+async function showTemplatePicker(){
+ if(!S.active||!String(S.active).toLowerCase().endsWith(".md"))return;
+ templateInsertionPoint=captureTemplateInsertionPoint();
+ $("insertTemplate").disabled=true;
+ try{
+  templateEntries=await collectTemplateFiles();
+  const select=$("templateSelect"),preview=$("templatePreview");select.replaceChildren();
+  if(!templateEntries.length)throw new Error("В папке _templates нет файлов .md, .markdown или .txt.");
+  for(let i=0;i<templateEntries.length;i++){
+   const option=document.createElement("option");option.value=String(i);option.textContent=templateEntries[i].name;select.append(option);
+  }
+  preview.textContent=templateEntries[0].text.slice(0,12000);
+  select.onchange=()=>{const item=templateEntries[Number(select.value)];preview.textContent=item?item.text.slice(0,12000):"";};
+  $("templateInsert").disabled=false;
+  $("templateDialog").showModal();
+ }catch(error){status(error.message||String(error),true);}
+ finally{$("insertTemplate").disabled=!S.active||isMediaDocument(S.active)||isCodeDocument(S.active);}
+}
+function insertSelectedTemplate(){
+ const item=templateEntries[Number($("templateSelect").value)];
+ const point=templateInsertionPoint;
+ $("templateDialog").close();templateInsertionPoint=null;
+ if(!item||!point||!point.editor?.isConnected||point.editor!==S.editor){status("Не удалось восстановить позицию курсора. Выбери место вставки и попробуй ещё раз.",true);return;}
+ const text=item.text.replace(/\r\n?/g,"\n");
+ if(point.mode==="text"){
+  const editor=point.editor;editor.focus();
+  const start=Math.min(point.start,editor.value.length),end=Math.min(point.end,editor.value.length);
+  editor.setRangeText(text,start,end,"end");
+  editor.dispatchEvent(new Event("input",{bubbles:true}));
+  editor.focus();
+ }else{
+  const editor=point.editor,range=point.range;
+  try{
+   if(!editor.contains(range.startContainer))throw new Error("Позиция курсора больше недоступна.");
+   range.deleteContents();
+   const holder=document.createElement("div");holder.innerHTML=markdownToHtml(text);
+   const fragment=document.createDocumentFragment();while(holder.firstChild)fragment.append(holder.firstChild);
+   const last=fragment.lastChild;
+   range.insertNode(fragment);
+   const selection=getSelection(),caret=document.createRange();
+   if(last&&last.parentNode){caret.setStartAfter(last);caret.collapse(true);selection.removeAllRanges();selection.addRange(caret);}
+   else{caret.selectNodeContents(editor);caret.collapse(false);selection.removeAllRanges();selection.addRange(caret);}
+   editor.focus();
+   editor.dispatchEvent(new Event("input",{bubbles:true}));
+  }catch(error){status(`Не удалось вставить шаблон: ${error.message||error}`,true);return;}
+ }
+ status(`Вставлен шаблон: ${item.name}`);
+}
+async function showTagCloud(){
+ if(!S.root)return;
+ try{
+  if(S.indexPromise)await S.indexPromise;
+  else if(!S.indexReady)await scheduleIndexSync();
+  const counts=new Map();
+  for(const meta of S.noteMeta.values()){
+   for(const tag of new Set((meta.tags||[]).map(value=>String(value).replace(/^#/,"").trim()).filter(Boolean))){
+    counts.set(tag,(counts.get(tag)||0)+1);
+   }
+  }
+  const host=$("tagCloud");host.replaceChildren();
+  const items=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ru"));
+  if(!items.length){const empty=document.createElement("div");empty.className="tag-cloud-empty";empty.textContent="Теги пока не найдены. Добавь #теги в заметки или YAML-поля tags.";host.append(empty);}
+  else{
+   const max=items[0][1],min=items.at(-1)[1];
+   for(const [tag,count] of items){
+    const button=document.createElement("button");button.type="button";button.className="tag-cloud-chip";
+    const scale=max===min?17:12+16*(Math.log(count)-Math.log(Math.max(1,min)))/(Math.log(max)-Math.log(Math.max(1,min)));
+    button.style.fontSize=scale.toFixed(1)+"px";button.textContent="#"+tag;button.title=`${count} ${count===1?"заметка":"заметок"}`;
+    button.addEventListener("click",()=>{$("tagCloudDialog").close();searchForTag(tag);});
+    host.append(button);
+   }
+  }
+  $("tagCloudDialog").showModal();
+ }catch(error){status(`Не удалось построить облако тегов: ${error.message||error}`,true);}
+}
+
+function searchForTag(tag){
+ const value=String(tag||"").replace(/^#/ ,"").trim();if(!value)return;
+ $("search").value=value;S.searchMode="tags";setSearchMode();search();
+}
+function setSearchMode(){ $("searchText").setAttribute("aria-pressed",String(S.searchMode==="text"));$("searchTags").setAttribute("aria-pressed",String(S.searchMode==="tags")); }
+async function search(){S.query=$("search").value.trim();renderTree()}
+
+function showSettings(){
+ $("useIndexedDB").checked=S.settings.useIndexedDB;
+ $("settingsDialog").showModal();
+}
+async function applyIndexStorageMode(useIndexedDB){
+ if(S.indexPromise)await S.indexPromise;
+ if(S.indexDb){try{S.indexDb.close()}catch(error){}}
+ S.indexDb=null;S.indexDbPromise=null;S.vaultId=null;
+ S.indexReady=false;S.indexError="";
+ S.noteMeta.clear();S.memoryLinks.clear();S.memoryByPath.clear();S.memoryTerms.clear();S.memoryTermsSorted=null;S.backlinkCache.clear();
+ S.indexSyncRequested=false;S.searchVersion++;
+ if(S.root){
+  status(useIndexedDB?"Включаю IndexedDB и проверяю сохранённый индекс…":"Отключаю IndexedDB. Строю индекс в памяти…");
+  await scheduleIndexSync();
+  if(S.query)await search();
+ }else{
+  status(useIndexedDB?"IndexedDB будет использоваться при открытии хранилища.":"Индекс будет храниться только в памяти текущего сеанса.");
+ }
+}
+$("openSettings").onclick=showSettings;
+$("settingsCancel").onclick=()=>$("settingsDialog").close();
+$("settingsSave").onclick=async()=>{
+ const next=$("useIndexedDB").checked;
+ $("settingsDialog").close();
+ if(next===S.settings.useIndexedDB){status("Настройки не изменились.");return;}
+ if(S.indexPromise)await S.indexPromise;
+ S.settings.useIndexedDB=next;
+ let saved=true;
+ try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(S.settings));}catch(error){saved=false;}
+ if(!saved)status("Настройка применится сейчас, но браузер не разрешил сохранить её между запусками.",true);
+ await applyIndexStorageMode(next);
+};
+
+
+$("insertTemplate").onclick=()=>void showTemplatePicker();
+$("templateCancel").onclick=()=>$("templateDialog").close();
+$("templateInsert").onclick=insertSelectedTemplate;
+$("showTagCloud").onclick=()=>void showTagCloud();
+$("tagCloudClose").onclick=()=>$("tagCloudDialog").close();
+$("search").addEventListener("input",()=>{clearTimeout(S.searchTimer);S.searchTimer=setTimeout(search,180)});
+$("searchText").onclick=()=>{S.searchMode="text";setSearchMode();search()};$("searchTags").onclick=()=>{S.searchMode="tags";setSearchMode();search()};
+$("clearSearch").onclick=()=>{$("search").value="";S.query="";renderTree()};
+$("collapseAll").onclick=()=>{
+ if(!hasExpandedFolders())return;
+ S.collapsed=new Set(S.files.filter(x=>x.kind==="dir").map(x=>x.path));
+ S.treeRowsDirty=true;renderTree();status("Все папки свёрнуты.");
+};
+$("refreshIndex").onclick=async()=>{if(!S.root)return;$("refreshIndex").disabled=true;try{await refresh(false);if(S.indexPromise)await S.indexPromise;status("Проверка внешних изменений завершена.")}catch(e){}finally{$("refreshIndex").disabled=false}};
+$("openVault").onclick=async()=>{try{if(!canPick)throw Error("Этот браузер не предоставляет File System Access API в текущем контексте.");if(S.dirty.size&&!confirm("Есть несохранённые изменения. Продолжить без сохранения?"))return;const nextRoot=await showDirectoryPicker({mode:"readwrite"});if(S.indexPromise)await S.indexPromise;S.root=nextRoot;S.openTabs=[];S.dirty.clear();S.active=null;S.collapsed.clear();S.vaultId=null;S.indexReady=false;S.noteMeta.clear();S.memoryLinks.clear();S.memoryByPath.clear();S.memoryTerms.clear();S.memoryTermsSorted=null;S.fileHandleCache.clear();S.dirCache=new Map([["",S.root]]);const vaultLabel=$("vaultName");vaultLabel.replaceChildren();vaultLabel.append(document.createTextNode(S.root.name));const vaultHint=document.createElement("small");vaultHint.textContent="Открыто локально · чтение и запись";vaultLabel.append(vaultHint);setEnabled(true);enableDoc(false);await refresh(true);renderTabs();showWelcome("Хранилище открыто","Выбери заметку слева или создай новую.");$("path").textContent="Нет открытой заметки";status("Хранилище открыто. Файлы не покидают устройство.")}catch(e){if(e.name!=="AbortError")status(e.message,true)}};
+$("saveNote").onclick=saveCurrent;$("saveAll").onclick=saveAll;$("insertImage").onclick=insertImage;
+
+$("editSource").onclick=()=>{
+ if(!S.active||isMediaDocument(S.active))return;readActiveFromEditor();
+ if(isCodeDocument(S.active))S.codeEditMode=!S.codeEditMode;else S.sourceMode=!S.sourceMode;
+ makeEditor();updateEditorModeButton();if(S.codeEditMode){$("saveNote").disabled=!S.dirty.has(S.active);}
+};
+$("createNote").onclick=()=>promptFor("Новая заметка","Название заметки",async raw=>{const name=cleanEntryName(raw);const filename=name.toLowerCase().endsWith(".md")?name:name+".md";try{const handle=await createNewFile(S.root,filename,`# ${filename.replace(/\.md$/i,"")}\n\n`);await refresh();await openFile(filename)}catch(e){status(e.message,true)}});
+$("createFolder").onclick=()=>promptFor("Новая папка","Название папки",async raw=>{try{const name=cleanEntryName(raw);try{await S.root.getDirectoryHandle(name);throw new Error("Папка с таким именем уже существует.");}catch(error){if(error.message==="Папка с таким именем уже существует.")throw error;if(error.name!=="NotFoundError")throw error;}await S.root.getDirectoryHandle(name,{create:true});await refresh()}catch(e){status(e.message,true)}});
+let activeFileMenu=null;
+function closeFileActions(){if(activeFileMenu){activeFileMenu.remove();activeFileMenu=null;}}
+function showEntryActions(path,row,x,y,actions){
+ closeFileActions();const menu=document.createElement("div");menu.className="file-actions";menu.setAttribute("role","menu");
+ for(const [label,action,danger] of actions){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("role","menuitem");if(danger)b.className="danger";b.addEventListener("click",async ev=>{ev.stopPropagation();closeFileActions();await action()});menu.append(b)}
+ document.body.append(menu);activeFileMenu=menu;
+ const rect=row?.getBoundingClientRect();const left=Math.max(8,Math.min(x??rect?.left??8,innerWidth-205));const top=Math.max(8,Math.min(y??rect?.bottom??8,innerHeight-190));menu.style.left=left+"px";menu.style.top=top+"px";
+ setTimeout(()=>{const outside=ev=>{if(activeFileMenu&&!activeFileMenu.contains(ev.target)){closeFileActions();document.removeEventListener("pointerdown",outside,true)}};document.addEventListener("pointerdown",outside,true);},0);
+}
+function showFileActions(path,row,x,y){
+ showEntryActions(path,row,x,y,[
+  ["Переименовать",()=>renamePath(path)],
+  ["Переместить",()=>promptMove(path,"file")],
+  ["Создать копию",()=>duplicatePath(path)],
+  ["Удалить",()=>deletePath(path),true]
+ ]);
+}
+function showFolderActions(path,row,x,y){
+ showEntryActions(path,row,x,y,[
+  ["Добавить файл",()=>addFileToFolder(path)],
+  ["Переименовать",()=>renameFolder(path)],
+  ["Переместить",()=>promptMove(path,"dir")],
+  ["Удалить папку",()=>deleteFolder(path),true]
+ ]);
+}
+async function renamePath(oldPath){
+ const oldFilename=oldPath.split("/").at(-1);
+ promptFor("Переименовать файл","Новое имя файла",async raw=>{
+  let destHandle=null,linkUpdates=null,sourceRemoved=false;
+  const parts=oldPath.split("/");
+  try{
+   const newName=cleanEntryName(raw),oldExt=oldFilename.match(/\.[^.]+$/)?.[0]||".md";
+   const filename=/\.[^.]+$/.test(newName)?newName:newName+oldExt;
+   const newPath=[...parts.slice(0,-1),filename].join("/");
+   if(newPath===oldPath)return;
+   if(S.dirty.size&&!(await saveAll()))return;
+   const dir=await dirAt(parts.slice(0,-1).join("/"));
+   await ensureEntryMissing(dir,filename);
+   const source=await fileAt(oldPath),sourceFile=await source.getFile();
+   destHandle=await createNewFile(dir,filename,sourceFile);
+   linkUpdates=await updateWikiLinksAfterRename(oldPath,newPath);
+   const selfUpdate=linkUpdates.updates.find(update=>update.path===oldPath);
+   if(selfUpdate)await writeFileHandle(destHandle,selfUpdate.updated);
+   try{await dir.removeEntry(oldFilename);sourceRemoved=true;}
+   catch(error){
+    const rollbackErrors=await rollbackPlannedLinkUpdates(linkUpdates.updates);
+    try{await dir.removeEntry(filename);}catch(cleanupError){rollbackErrors.push(`Не удалось удалить временный файл ${filename}: ${cleanupError.message||cleanupError}`);}
+    if(rollbackErrors.length)throw new Error(`Не удалось удалить оригинал. Выполнен откат с ошибками: ${rollbackErrors.join("; ")}`);
+    throw error;
+   }
+   await updateOpenTabsAfterPathMap(new Map([[oldPath.toLowerCase(),newPath]]),linkUpdates.updates,new Map([[newPath.toLowerCase(),destHandle]]));
+   await refresh();
+   syncActiveEditorAfterFileOperation();
+   status(`Файл переименован. Обновлено ссылок: ${linkUpdates.changed}.`);
+  }catch(error){
+   if(linkUpdates&&!sourceRemoved){const rollbackErrors=await rollbackPlannedLinkUpdates(linkUpdates.updates);if(rollbackErrors.length)error=new Error(`${error.message||error}. Ошибки отката: ${rollbackErrors.join("; ")}`);}
+   if(destHandle&&!sourceRemoved){try{await (await dirAt(parts.slice(0,-1).join("/"))).removeEntry(destHandle.name);}catch(cleanupError){}}
+   status(error.message||String(error),true);
+  }
+ },oldFilename,"Сохранить");
+}
+function promptMove(path,kind){
+ promptFor(kind==="dir"?`Переместить папку «${path.split("/").at(-1)}»`:`Переместить файл «${path.split("/").at(-1)}»`,"Папка назначения внутри хранилища; пусто — корень",destination=>moveEntry(path,kind,destination,""),"","Переместить",true);
+}
+async function renameFolder(oldPath){
+ const oldName=oldPath.split("/").at(-1);
+ promptFor("Переименовать папку","Новое имя папки",newName=>moveEntry(oldPath,"dir",oldPath.includes("/")?oldPath.slice(0,oldPath.lastIndexOf("/")):"",newName),oldName,"Сохранить");
+}
+async function addFileToFolder(folderPath){
+ promptFor("Новый файл в папке","Название заметки",async raw=>{
+  try{
+   const name=cleanEntryName(raw),filename=name.toLowerCase().endsWith(".md")?name:name+".md",dir=await dirAt(folderPath);
+   const title=filename.replace(/\.md$/i,"");
+   await createNewFile(dir,filename,`# ${title}\n\n`);
+   S.collapsed.delete(folderPath);S.treeRowsDirty=true;
+   const path=folderPath?folderPath+"/"+filename:filename;
+   await refresh();await openFile(path);status(`Создан файл «${path}».`);
+  }catch(error){status(error.message||String(error),true)}
+ });
+}
+async function ensureEntryMissing(dir,name){
+ for await(const [entryName] of dir.entries())if(entryName.toLowerCase()===name.toLowerCase())throw new Error(`Элемент «${name}» уже существует в папке назначения.`);
+}
+async function copyDirectoryContents(sourceDir,destinationDir,sourcePath,destinationPath,handleMap){
+ for await(const [name,sourceHandle] of sourceDir.entries()){
+  const nextSource=sourcePath?sourcePath+"/"+name:name;
+  const nextDestination=destinationPath?destinationPath+"/"+name:name;
+  if(sourceHandle.kind==="directory"){
+   const destinationChild=await destinationDir.getDirectoryHandle(name,{create:true});
+   await copyDirectoryContents(sourceHandle,destinationChild,nextSource,nextDestination,handleMap);
+  }else{
+   const file=await sourceHandle.getFile(),destinationHandle=await destinationDir.getFileHandle(name,{create:true});
+   await writeFileHandle(destinationHandle,file);handleMap.set(nextDestination.toLowerCase(),destinationHandle);
+   if(handleMap.size%100===0){status(`Копирую файлы… ${handleMap.size.toLocaleString("ru-RU")}`);await new Promise(resolve=>setTimeout(resolve,0));}
+  }
+ }
+}
+async function updateOpenTabsAfterPathMap(pathMap,linkUpdates,handleMap){
+ for(const tab of S.openTabs){
+  const next=mappedPath(tab.path,pathMap);
+  if(next!==tab.path)tab.path=next;
+  const handle=handleMap.get(tab.path.toLowerCase());if(handle)tab.handle=handle;
+ }
+ S.dirty=new Set([...S.dirty].map(path=>mappedPath(path,pathMap)));
+ for(const update of linkUpdates||[]){
+  const newPath=mappedPath(update.path,pathMap),tab=S.openTabs.find(item=>item.path.toLowerCase()===newPath.toLowerCase());
+  if(tab){const parsed=splitFrontmatter(update.updated);tab.frontmatter=parsed.front;tab.body=parsed.body;}
+ }
+ if(S.active)S.active=mappedPath(S.active,pathMap);
+ const activeTab=current();
+ if(activeTab){S.frontmatter=activeTab.frontmatter;S.body=activeTab.body;}
+}
+function syncActiveEditorAfterFileOperation(){
+ const tab=current();
+ if(tab){S.frontmatter=tab.frontmatter;S.body=tab.body;S.editor=null;makeEditor();updateEditorModeButton();renderTabs();renderTree();enableDoc(true);$("path").textContent=tab.path;$ ("saveNote").disabled=!S.dirty.has(tab.path);}
+ else{renderTabs();renderTree();}
+}
+async function moveEntry(path,kind,destinationPath,newName=""){
+ let destinationCreated=false,sourceRemoved=false,destinationParent=null,destinationName="",destinationHandle=null,linkUpdates=[],appliedUpdates=[];
+ try{
+  if(S.dirty.size&&!(await saveAll()))return;
+  const normalizedDestination=safeVaultSegments(destinationPath,{allowEmpty:true}).join("/");
+  const sourceParts=safeVaultSegments(path),sourceName=sourceParts.at(-1),sourceParentPath=sourceParts.slice(0,-1).join("/");
+  destinationName=cleanEntryName(newName||sourceName);
+  const newPath=normalizedDestination?normalizedDestination+"/"+destinationName:destinationName;
+  if(kind==="dir"&&(newPath===path||newPath.startsWith(path+"/")))throw new Error("Нельзя переместить папку внутрь самой себя.");
+  if(newPath===path)return;
+  destinationParent=await dirAt(normalizedDestination);
+  await ensureEntryMissing(destinationParent,destinationName);
+  const pathMap=new Map();let allEntries=null;
+  if(kind==="file")pathMap.set(path.toLowerCase(),newPath);
+  else{
+   allEntries=await collectAllVaultEntries();
+   for(const entry of allEntries){
+    if(entry.path===path||entry.path.startsWith(path+"/")){
+     const suffix=entry.path===path?"":entry.path.slice(path.length+1);
+     pathMap.set(entry.path.toLowerCase(),suffix?newPath+"/"+suffix:newPath);
+    }
+   }
+  }
+  linkUpdates=await planPathMapLinkUpdates(pathMap,allEntries);
+  appliedUpdates=await applyPlannedLinkUpdates(linkUpdates);
+  const sourceParent=await dirAt(sourceParentPath),sourceHandle=kind==="dir"?await sourceParent.getDirectoryHandle(sourceName):await sourceParent.getFileHandle(sourceName);
+  const handleMap=new Map();
+  if(kind==="file"){
+   const file=await sourceHandle.getFile();destinationHandle=await destinationParent.getFileHandle(destinationName,{create:true});destinationCreated=true;
+   await writeFileHandle(destinationHandle,file);handleMap.set(newPath.toLowerCase(),destinationHandle);
+  }else{
+   destinationHandle=await destinationParent.getDirectoryHandle(destinationName,{create:true});destinationCreated=true;
+   await copyDirectoryContents(sourceHandle,destinationHandle,path,newPath,handleMap);
+  }
+  await sourceParent.removeEntry(sourceName,{recursive:kind==="dir"});sourceRemoved=true;
+  await updateOpenTabsAfterPathMap(pathMap,appliedUpdates,handleMap);
+  if(kind==="dir"){
+   for(const key of [...S.collapsed])if(key===path||key.startsWith(path+"/")){const suffix=key===path?"":key.slice(path.length+1);S.collapsed.delete(key);S.collapsed.add(suffix?newPath+"/"+suffix:newPath);}
+  }
+  // Reveal the destination path so the moved item is immediately visible in the tree.
+  const destinationParts=normalizedDestination?normalizedDestination.split("/"):[];let ancestor="";
+  for(const part of destinationParts){ancestor=ancestor?ancestor+"/"+part:part;S.collapsed.delete(ancestor);}
+  await refresh();syncActiveEditorAfterFileOperation();
+  status(`${kind==="dir"?"Папка":"Файл"} перемещён: ${newPath}. Обновлено заметок со ссылками: ${appliedUpdates.length}.`);
+ }catch(error){
+  if(destinationCreated&&!sourceRemoved&&destinationParent){try{await destinationParent.removeEntry(destinationName,{recursive:kind==="dir"});}catch(cleanupError){}}
+  if(appliedUpdates.length&&!sourceRemoved){const rollbackErrors=await rollbackPlannedLinkUpdates(appliedUpdates);if(rollbackErrors.length)status(`Ошибка операции и отката ссылок: ${rollbackErrors.join("; ")}`,true);}
+  status(error.message||String(error),true);
+ }
+}
+async function deleteFolder(path){
+ try{
+  if(S.dirty.size&&!(await saveAll()))return;
+  const fileCount=S.files.filter(entry=>entry.kind==="file"&&(entry.path===path||entry.path.startsWith(path+"/"))).length;
+  if(!confirm(`Удалить папку «${path}» и всё её содержимое (в дереве найдено ${fileCount} файлов, включая изображения)? Это действие нельзя отменить.`))return;
+  const parts=path.split("/"),parent=await dirAt(parts.slice(0,-1).join("/"));
+  await parent.removeEntry(parts.at(-1),{recursive:true});
+  const removedPrefix=path+"/";S.openTabs=S.openTabs.filter(tab=>tab.path!==path&&!tab.path.startsWith(removedPrefix));
+  S.dirty=new Set([...S.dirty].filter(item=>item!==path&&!item.startsWith(removedPrefix)));
+  for(const key of [...S.collapsed])if(key===path||key.startsWith(removedPrefix))S.collapsed.delete(key);
+  if(S.active===path||S.active?.startsWith(removedPrefix)){
+   S.active=null;S.editor=null;const next=S.openTabs.at(-1);if(next)await activateTab(next.path);else{enableDoc(false);showWelcome("Папка удалена.");$("path").textContent="Нет открытой заметки";}
+  }
+  await refresh();renderTabs();status(`Папка «${path}» удалена.`);
+ }catch(error){status(error.message||String(error),true)}
+}
+async function deletePath(path){
+ const tab=S.openTabs.find(t=>t.path===path);if(S.dirty.has(path)&&!confirm(`В «${path}» есть несохранённые изменения. Удалить файл без сохранения?`))return;
+ if(!confirm(`Удалить файл «${path}»? Это действие нельзя отменить.`))return;
+ try{
+  const parts=path.split("/");const d=await dirAt(parts.slice(0,-1).join("/"));await d.removeEntry(parts.at(-1));
+  S.openTabs=S.openTabs.filter(t=>t.path!==path);S.dirty.delete(path);
+  if(S.active===path){S.active=null;S.editor=null;enableDoc(false);showWelcome("Файл удалён.");$ ("path").textContent="Нет открытой заметки";}
+  await refresh();renderTabs();
+  if(!S.active&&S.openTabs.length)activateTab(S.openTabs.at(-1).path);
+  status(`Файл «${path}» удалён.`);
+ }catch(e){status(e.message,true)}
+}
+async function duplicatePath(path){
+ try{
+  if(S.dirty.size&&!(await saveAll()))return;
+  const parts=path.split("/");const original=parts.at(-1);const ext=original.match(/\.[^.]+$/)?.[0]||"";const stem=ext?original.slice(0,-ext.length):original;const d=await dirAt(parts.slice(0,-1).join("/"));
+  let filename=`${stem} copy${ext}`,n=2;
+  while(true){try{await d.getFileHandle(filename);filename=`${stem} copy ${n++}${ext}`}catch(e){break}}
+  const src=await fileAt(path);const file=await src.getFile();await createNewFile(d,filename,await file.arrayBuffer());
+  await refresh();status(`Создана копия: ${[...parts.slice(0,-1),filename].join("/")}`);
+ }catch(e){status(e.message,true)}
+}
+function promptFor(title,placeholder,cb,initialValue="",submitLabel="Создать",allowEmpty=false){$("promptTitle").textContent=title;$("promptInput").placeholder=placeholder;$("promptInput").value=initialValue;const submit=$("promptForm").querySelector('button[type="submit"]');submit.textContent=submitLabel;$("promptDialog").showModal();$("promptInput").focus();$("promptInput").select();$("promptForm").onsubmit=e=>{e.preventDefault();const v=$("promptInput").value.trim();$("promptDialog").close();if(v||allowEmpty)void cb(v)}}
+$("promptCancel").onclick=()=>$("promptDialog").close();
+$("rename").onclick=()=>S.active&&renamePath(S.active);
+$("delete").onclick=()=>S.active&&deletePath(S.active);
+
+const THEME_KEY="light-obsidian-theme-v1";
+function applyTheme(theme,persist=true){
+ const next=theme==="light"?"light":"dark";
+ document.documentElement.dataset.theme=next;
+ const button=$("themeToggle");
+ button.textContent=next==="dark"?"☀":"☾";
+ button.title=next==="dark"?"Включить светлую тему":"Включить тёмную тему";
+ button.setAttribute("aria-label",button.title);
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=next==="dark"?"#17191e":"#f6f7f9";
+ if(persist){try{localStorage.setItem(THEME_KEY,next)}catch(error){}}
+}
+let savedTheme="dark";
+try{savedTheme=localStorage.getItem(THEME_KEY)==="light"?"light":"dark"}catch(error){}
+applyTheme(savedTheme,false);
+$("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+const sidebarToggle=$("sidebarToggle"),layout=document.querySelector(".layout");
+const SIDEBAR_STATE_KEY="light-obsidian-sidebar-hidden-v1";
+let sidebarHidden=false;
+try{sidebarHidden=localStorage.getItem(SIDEBAR_STATE_KEY)==="1";}catch(error){}
+function setSidebarHidden(hidden){
+ sidebarHidden=!!hidden;layout.classList.toggle("sidebar-hidden",sidebarHidden);
+ sidebarToggle.setAttribute("aria-expanded",String(!sidebarHidden));
+ sidebarToggle.setAttribute("aria-label",sidebarHidden?"Показать левую панель":"Скрыть левую панель");
+ sidebarToggle.title=sidebarHidden?"Показать левую панель":"Скрыть левую панель";
+ try{localStorage.setItem(SIDEBAR_STATE_KEY,sidebarHidden?"1":"0");}catch(error){}
+}
+setSidebarHidden(sidebarHidden);
+sidebarToggle.addEventListener("click",()=>setSidebarHidden(!sidebarHidden));
+const rightPanelToggle=$("rightPanelToggle"),contentLayout=$("content");
+const RIGHT_PANEL_STATE_KEY="light-obsidian-right-panel-hidden-v1";
+let rightPanelHidden=false;
+try{rightPanelHidden=localStorage.getItem(RIGHT_PANEL_STATE_KEY)==="1";}catch(error){}
+function setRightPanelHidden(hidden){
+ rightPanelHidden=!!hidden;contentLayout.classList.toggle("right-hidden",rightPanelHidden);
+ rightPanelToggle.setAttribute("aria-expanded",String(!rightPanelHidden));
+ rightPanelToggle.setAttribute("aria-label",rightPanelHidden?"Показать правую панель":"Скрыть правую панель");
+ rightPanelToggle.title=rightPanelHidden?"Показать правую панель":"Скрыть правую панель";
+ try{localStorage.setItem(RIGHT_PANEL_STATE_KEY,rightPanelHidden?"1":"0");}catch(error){}
+}
+setRightPanelHidden(rightPanelHidden);
+rightPanelToggle.addEventListener("click",()=>setRightPanelHidden(!rightPanelHidden));
+status(`File System Access API: ${canPick?"доступен":"недоступен"} · ${location.protocol} · secure context: ${isSecureContext}`,!canPick);
+// Best-effort save when the app is backgrounded or the page is being left.
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&S.dirty.size)void saveAll()});
+window.addEventListener("pagehide",()=>{if(S.dirty.size)void saveCurrent()});
+window.addEventListener("beforeunload",event=>{if(S.dirty.size){event.preventDefault();event.returnValue="";}});
+})();
+</script>
+</body>
+</html>
